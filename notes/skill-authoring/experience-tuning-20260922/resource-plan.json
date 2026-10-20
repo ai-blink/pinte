@@ -1,0 +1,19 @@
+{
+  "kind": "skill",
+  "sub_skills": [],
+  "scripts": [],
+  "references": [
+    {
+      "path": "references/standard.md",
+      "reason": "실제 적용·설계·리뷰 때 필요한 자기완결 파라미터 계약과 적용/복원·실험 표준. 원 프로젝트에 의존하지 않도록 각 설치본에 포함한다."
+    }
+  ],
+  "assets": [],
+  "expected_body_lines": 70,
+  "progressive_disclosure_ok": true,
+  "entrypoint": "SKILL.md",
+  "codex_metadata": "agents/openai.yaml",
+  "claude_metadata": "표준 name/description frontmatter만 사용한다.",
+  "parity": "두 설치본의 SKILL.md 및 references/standard.md 내용은 동일해야 한다. Codex UI 메타데이터만 추가한다.",
+  "excluded": ["전역 훅", "강제 selector 변경", "호스트별 도구 종속", "불필요한 실행 스크립트", "추가 README"]
+}

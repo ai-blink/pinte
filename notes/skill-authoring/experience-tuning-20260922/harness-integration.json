@@ -1,0 +1,16 @@
+{
+  "executor_kind": "pipeline_runner",
+  "pipeline_value": "feature",
+  "chain_id": null,
+  "transition_owner": "pipeline_runner",
+  "finalize_gates": ["SKILL_FINALIZED"],
+  "selector_branch": "pipeline",
+  "selector_update_needed": false,
+  "scope_note": "위 기본 매핑은 Codex harness에서 신규 구현을 요청한 경우다. 읽기 전용 설명·설계·리뷰는 direct-answer이며 기존 작업은 호출자의 현재 워크플로를 따른다. 스킬 자체는 chain-state나 전환을 소유하지 않는다.",
+  "claude_execution": "Claude의 기존 도구·프로젝트 절차를 사용한다. Codex runner·절대 경로·교차 호스트 도구를 요구하지 않는다.",
+  "discovery": "각 호스트의 사용자 스킬 디렉터리에 name/description 기반으로 설치한다. 자동 선택은 기본 허용이며 훅·selector·전역 지침은 수정하지 않는다.",
+  "authoring_transition_owner": "skill-chain",
+  "authoring_chain": "experience-tuning-authoring",
+  "authoring_state": "C:/ai/projects/magnifier/.codex/state/chain-state.json",
+  "referenced_pipeline_exists": "C:/Users/user/.codex/harness/pipelines/feature.yaml"
+}

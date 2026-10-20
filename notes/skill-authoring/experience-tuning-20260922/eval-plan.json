@@ -1,0 +1,32 @@
+{
+  "should_trigger": [
+    "처음부터 애니메이션 속도와 감도를 사용자가 조절하며 테스트하게 만들어줘.",
+    "누름 유지와 복귀 딜레이를 한 화면에서 조절하고 프리셋으로 비교하게 해줘.",
+    "스트리밍 응답 길이와 버퍼 크기를 바꿔가며 체감 비교하는 개발 패널을 설계해줘.",
+    "현재 파라미터 패널의 적용·복원 계약만 검토해줘. 코드는 바꾸지 마.",
+    "오디오 페이드와 진동 세기를 사용자가 시험하는 기능을 추가해줘."
+  ],
+  "should_not_trigger": [
+    "타임아웃이 무슨 뜻인지 설명해줘.",
+    "이 순수 함수에 단위 테스트를 추가해줘.",
+    "게임 클릭이 가끔 누락되는 원인을 진단해줘.",
+    "새 앱의 로그인 화면을 만들어줘.",
+    "상수 값을 100에서 120으로 바꿔줘."
+  ],
+  "description_score": {
+    "has_when": true,
+    "has_what": true,
+    "proactive_phrasing": true
+  },
+  "forward_test_cmd": "python C:/Users/user/.codex/skills/skill-maker/scripts/quick_validate.py C:/Users/user/.codex/skills/experience-tuning",
+  "evaluation_method": "작성자가 요청 범위와 frontmatter를 대조한 정적 경계 검토 및 두 validator의 실제 형식 검증. 모델의 자동 선택 실행 시험은 아니다.",
+  "boundary_review": {
+    "positive_covered": 5,
+    "negative_excluded": 5,
+    "read_only_review_preserved": true,
+    "external_effect_authority_not_inferred": true,
+    "continuous_audio_uses_block_boundary": true
+  },
+  "behavioral_followup": "새 Claude/Codex 세션에서 양성·음성 요청을 실행하여 실제 선택 여부를 관측한다. 이번 설치에서는 실행하지 않았으며 성공으로 보고하지 않는다.",
+  "runtime_trigger_test": "NOT_RUN"
+}

@@ -1,0 +1,36 @@
+chain:
+  name: experience-tuning-authoring
+  description: Claude와 Codex의 독립 설치형 사용자 체감 파라미터 스킬 작성·검증
+  version: "1.0"
+steps:
+  - id: boundary
+    skill: skill-boundary-analyzer
+    required_artifacts: [notes/skill-authoring/experience-tuning-20260922/skill-draft.json]
+    transitions: {on_complete: resources, on_fail: failed}
+  - id: resources
+    skill: skill-module-planner
+    required_artifacts: [notes/skill-authoring/experience-tuning-20260922/resource-plan.json]
+    transitions: {on_complete: write, on_fail: failed}
+  - id: write
+    skill: skill-module-writer
+    required_artifacts: [notes/skill-authoring/experience-tuning-20260922/write-manifest.json]
+    transitions: {on_complete: eval, on_fail: failed}
+  - id: eval
+    skill: skill-trigger-evaluator
+    required_artifacts: [notes/skill-authoring/experience-tuning-20260922/eval-plan.json]
+    transitions: {on_complete: integration, on_fail: failed}
+  - id: integration
+    skill: skill-harness-integrator
+    required_artifacts: [notes/skill-authoring/experience-tuning-20260922/harness-integration.json]
+    transitions: {on_complete: finalize, on_fail: failed}
+  - id: finalize
+    skill: skill-finalizer
+    required_artifacts: [notes/skill-authoring/experience-tuning-20260922/validation-report.json]
+    required_checks:
+      - path: notes/skill-authoring/experience-tuning-20260922/validation-report.json
+        json_path: valid
+        equals: true
+    transitions: {on_complete: done, on_fail: failed}
+execution:
+  mode: sequential
+  on_failure: pause

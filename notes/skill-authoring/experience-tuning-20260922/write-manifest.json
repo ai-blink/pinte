@@ -1,0 +1,12 @@
+{
+  "files": [
+    "C:/Users/user/.codex/skills/experience-tuning/SKILL.md",
+    "C:/Users/user/.codex/skills/experience-tuning/references/standard.md",
+    "C:/Users/user/.claude/skills/experience-tuning/SKILL.md",
+    "C:/Users/user/.claude/skills/experience-tuning/references/standard.md",
+    "C:/Users/user/.codex/skills/experience-tuning/agents/openai.yaml"
+  ],
+  "source_document": "C:/ai/projects/magnifier/docs/guides/user-experience-parameter-testing-guide.md",
+  "existing_files_modified": [],
+  "parity": "SKILL.md and references/standard.md identical across both hosts"
+}

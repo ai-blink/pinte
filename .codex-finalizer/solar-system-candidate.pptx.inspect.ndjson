@@ -1,0 +1,326 @@
+{"kind":"deck","id":"pr/017xd0","name":"Deck"}
+{"kind":"layout","layoutId":"037a2f6c-575a-43fd-98be-070b4872169c","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"455a0fe1-64b8-4857-bc63-84e697180b76","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/l1omms","slide":1,"title":"태양계","textShapes":4}
+{"kind":"shape","id":"sh/o7ulgbi1","slide":1,"bbox":[0,0,530,720]}
+{"kind":"shape","id":"sh/98329gjm","slide":1,"bbox":[58,174,62,4]}
+{"kind":"textbox","id":"sh/a9c3il07","slide":1,"text":"태양계","textPreview":"태양계","textChars":3,"textLines":1,"bbox":[56,205,420,72]}
+{"kind":"textbox","id":"sh/bal4bq1s","slide":1,"text":"원시 원반에서\n동역학적 구조까지","textPreview":"원시 원반에서 | 동역학적 구조까지","textChars":17,"textLines":2,"bbox":[58,298,420,126]}
+{"kind":"textbox","id":"sh/wbulkvid","slide":1,"text":"대학원 강의용\n행성 형성 · 궤도 동역학 · 탐사 증거","textPreview":"대학원 강의용 | 행성 형성 · 궤도 동역학 · 탐사 증거","textChars":30,"textLines":2,"bbox":[60,480,380,82]}
+{"kind":"textbox","id":"sh/xc3md0zy","slide":1,"text":"2026","textPreview":"2026","textChars":4,"textLines":1,"bbox":[60,645,100,25]}
+{"kind":"image","id":"im/uh8fydoj","slide":1,"name":"","alt":"NASA artist concept of the Solar System","bbox":[0,0,1280,720]}
+{"kind":"notes","id":"nt/l1omms","slide":1,"text":"시각 자료: NASA/JPL-Caltech, Solar System Montage with Eight Planets Artist Concept (PIA10969).\nhttps://images.nasa.gov/details/PIA10969\n본 이미지는 행성의 상대 크기나 거리를 축척대로 표현하지 않은 개념도다."}
+{"kind":"slide","id":"sl/1z93k7","slide":2,"title":"시스템 개관","textShapes":14}
+{"kind":"shape","id":"sh/t0j6pobu","slide":2,"bbox":[56,42,32,3]}
+{"kind":"textbox","id":"sh/6x8ne9c3","slide":2,"text":"시스템 개관","textPreview":"시스템 개관","textChars":6,"textLines":1,"bbox":[100,25,420,26]}
+{"kind":"textbox","id":"sh/7yhoneto","slide":2,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[1160,28,64,24]}
+{"kind":"textbox","id":"sh/kvq5czux","slide":2,"text":"태양계는 46억 년 동안 재배열된 중력계","textPreview":"태양계는 46억 년 동안 재배열된 중력계","textChars":22,"textLines":1,"bbox":[56,78,1120,58]}
+{"kind":"textbox","id":"sh/lwz6l4vi","slide":2,"text":"행성 목록보다 질량 분포, 조성 구배, 공명 구조를 함께 읽어야 한다","textPreview":"행성 목록보다 질량 분포, 조성 구배, 공명 구조를 함께 읽어야 한다","textChars":38,"textLines":1,"bbox":[58,143,1030,35]}
+{"kind":"shape","id":"sh/juhojuds","slide":2,"bbox":[744,592,468,38]}
+{"kind":"textbox","id":"sh/wrq58zu1","slide":2,"text":"태양이 질량 중심과 에너지원을 동시에 제공한다","textPreview":"태양이 질량 중심과 에너지원을 동시에 제공한다","textChars":25,"textLines":1,"bbox":[770,601,410,20]}
+{"kind":"textbox","id":"sh/xsz6h4vm","slide":2,"text":"8","textPreview":"8","textChars":1,"textLines":1,"bbox":[70,232,138,58]}
+{"kind":"textbox","id":"sh/l036hwn6","slide":2,"text":"행성","textPreview":"행성","textChars":2,"textLines":1,"bbox":[214,241,220,31]}
+{"kind":"textbox","id":"sh/0zu58rml","slide":2,"text":"내행성의 암석권과 외행성의 휘발성 성분은 원반의 온도 구배를 기록한다","textPreview":"내행성의 암석권과 외행성의 휘발성 성분은 원반의 온도 구배를 기록한다","textChars":38,"textLines":1,"bbox":[214,276,450,54]}
+{"kind":"shape","id":"sh/zylofm5g","slide":2,"bbox":[70,343,574,1]}
+{"kind":"textbox","id":"sh/yxcn614v","slide":2,"text":"5","textPreview":"5","textChars":1,"textLines":1,"bbox":[70,354,138,58]}
+{"kind":"textbox","id":"sh/dw36dwna","slide":2,"text":"공식 명명 왜행성","textPreview":"공식 명명 왜행성","textChars":9,"textLines":1,"bbox":[214,363,220,31]}
+{"kind":"textbox","id":"sh/cva54rmp","slide":2,"text":"왜행성과 소천체는 행성 형성 뒤 남은 질량과 궤도 이력을 보존한다","textPreview":"왜행성과 소천체는 행성 형성 뒤 남은 질량과 궤도 이력을 보존한다","textChars":36,"textLines":1,"bbox":[214,398,450,54]}
+{"kind":"shape","id":"sh/ru1obm54","slide":2,"bbox":[70,465,574,1]}
+{"kind":"textbox","id":"sh/qtsn2h4j","slide":2,"text":"99.8%","textPreview":"99.8%","textChars":5,"textLines":1,"bbox":[70,476,138,58]}
+{"kind":"textbox","id":"sh/psj69cny","slide":2,"text":"태양의 질량 비중","textPreview":"태양의 질량 비중","textChars":9,"textLines":1,"bbox":[214,485,220,31]}
+{"kind":"textbox","id":"sh/4ra507mt","slide":2,"text":"태양의 중력이 장기 안정성의 기준점을 만든다","textPreview":"태양의 중력이 장기 안정성의 기준점을 만든다","textChars":24,"textLines":1,"bbox":[214,520,450,54]}
+{"kind":"image","id":"im/re9kve9w","slide":2,"name":"","alt":"Composite image of the Sun from NuSTAR, Hinode, and SDO","bbox":[744,200,468,430]}
+{"kind":"notes","id":"nt/1z93k7","slide":2,"text":"핵심 근거: NASA Solar System Exploration, Solar System Facts.\nhttps://science.nasa.gov/solar-system/\nNASA는 태양계를 태양, 8개 행성, 5개 공식 명명 왜행성, 다수의 위성·소천체로 설명한다.\n시각 자료: NASA/JPL-Caltech/GSFC, NuSTAR Stares at the Sun (PIA19821). https://images.nasa.gov/details/PIA19821"}
+{"kind":"slide","id":"sl/185pvh","slide":3,"title":"스케일","textShapes":26}
+{"kind":"shape","id":"sh/kzehobmh","slide":3,"bbox":[56,42,32,3]}
+{"kind":"textbox","id":"sh/jy5gv6lw","slide":3,"text":"스케일","textPreview":"스케일","textChars":3,"textLines":1,"bbox":[100,25,420,26]}
+{"kind":"textbox","id":"sh/yxwzml4b","slide":3,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[1160,28,64,24]}
+{"kind":"textbox","id":"sh/xwnytg3q","slide":3,"text":"거리 스케일이 직관을 먼저 무너뜨린다","textPreview":"거리 스케일이 직관을 먼저 무너뜨린다","textChars":20,"textLines":1,"bbox":[56,78,1120,58]}
+{"kind":"textbox","id":"sh/wvehkbm5","slide":3,"text":"아래 도식은 대수 축이다. 행성의 크기와 거리 모두 실제 비율이 아니다","textPreview":"아래 도식은 대수 축이다. 행성의 크기와 거리 모두 실제 비율이 아니다","textChars":39,"textLines":1,"bbox":[58,143,1030,35]}
+{"kind":"textbox","id":"sh/bu5gr6lk","slide":3,"text":"1 AU","textPreview":"1 AU","textChars":4,"textLines":1,"bbox":[62,232,140,50]}
+{"kind":"textbox","id":"sh/atwzi14f","slide":3,"text":"태양–지구 평균 거리\n약 1억 5천만 km","textPreview":"태양–지구 평균 거리 | 약 1억 5천만 km","textChars":23,"textLines":2,"bbox":[62,290,190,62]}
+{"kind":"shape","id":"sh/hsri503u","slide":3,"bbox":[310,394,820,2]}
+{"kind":"shape","id":"sh/gryhwvmp","slide":3,"bbox":[388.63,379,1,30]}
+{"kind":"shape","id":"sh/2dkfidwj","slide":3,"bbox":[381.63,387,14,14]}
+{"kind":"textbox","id":"sh/3edgbixo","slide":3,"text":"수성","textPreview":"수성","textChars":2,"textLines":1,"bbox":[346.63,422,84,28]}
+{"kind":"textbox","id":"sh/4fmxkne9","slide":3,"text":"0.39 AU","textPreview":"0.39 AU","textChars":7,"textLines":1,"bbox":[346.63,452,84,25]}
+{"kind":"shape","id":"sh/p0vydsfu","slide":3,"bbox":[439.5,379,1,30]}
+{"kind":"shape","id":"sh/u9kfedg7","slide":3,"bbox":[432.5,387,14,14]}
+{"kind":"textbox","id":"sh/fatg7ixs","slide":3,"text":"금성","textPreview":"금성","textChars":2,"textLines":1,"bbox":[397.5,422,84,28]}
+{"kind":"textbox","id":"sh/gb2xgnyd","slide":3,"text":"0.72 AU","textPreview":"0.72 AU","textChars":7,"textLines":1,"bbox":[397.5,452,84,25]}
+{"kind":"shape","id":"sh/hcby9sfy","slide":3,"bbox":[475.52,379,1,30]}
+{"kind":"shape","id":"sh/e5ozqhwb","slide":3,"bbox":[468.52,387,14,14]}
+{"kind":"textbox","id":"sh/z6xgj2xw","slide":3,"text":"지구","textPreview":"지구","textChars":2,"textLines":1,"bbox":[433.52,422,84,28]}
+{"kind":"textbox","id":"sh/vapcbudo","slide":3,"text":"1 AU","textPreview":"1 AU","textChars":4,"textLines":1,"bbox":[433.52,452,84,25]}
+{"kind":"shape","id":"sh/apgvi9w3","slide":3,"bbox":[530.7,379,1,30]}
+{"kind":"shape","id":"sh/xc7ud4ve","slide":3,"bbox":[523.7,387,14,14]}
+{"kind":"textbox","id":"sh/wbydkzet","slide":3,"text":"화성","textPreview":"화성","textChars":2,"textLines":1,"bbox":[488.7,422,84,28]}
+{"kind":"textbox","id":"sh/je9wfedk","slide":3,"text":"1.52 AU","textPreview":"1.52 AU","textChars":7,"textLines":1,"bbox":[488.7,452,84,25]}
+{"kind":"shape","id":"sh/idgvm9wz","slide":3,"bbox":[745.68,379,1,30]}
+{"kind":"shape","id":"sh/5grehovq","slide":3,"bbox":[735.68,384,20,20]}
+{"kind":"textbox","id":"sh/kfidoju5","slide":3,"text":"목성","textPreview":"목성","textChars":2,"textLines":1,"bbox":[703.68,422,84,28]}
+{"kind":"textbox","id":"sh/7i9wjedg","slide":3,"text":"5.2 AU","textPreview":"5.2 AU","textChars":6,"textLines":1,"bbox":[703.68,452,84,25]}
+{"kind":"shape","id":"sh/6h0vqtcb","slide":3,"bbox":[873.3,379,1,30]}
+{"kind":"shape","id":"sh/4n2t03a9","slide":3,"bbox":[866.3,387,14,14]}
+{"kind":"textbox","id":"sh/p8bu9obu","slide":3,"text":"토성","textPreview":"토성","textChars":2,"textLines":1,"bbox":[831.3,422,84,28]}
+{"kind":"textbox","id":"sh/2lkbyts3","slide":3,"text":"9.58 AU","textPreview":"9.58 AU","textChars":7,"textLines":1,"bbox":[831.3,452,84,25]}
+{"kind":"shape","id":"sh/3mtc7yto","slide":3,"bbox":[1027.73,379,1,30]}
+{"kind":"shape","id":"sh/gjitwjad","slide":3,"bbox":[1020.73,387,14,14]}
+{"kind":"textbox","id":"sh/hkru5obi","slide":3,"text":"천왕성","textPreview":"천왕성","textChars":3,"textLines":1,"bbox":[985.73,422,84,28]}
+{"kind":"textbox","id":"sh/uh0bu9s7","slide":3,"text":"19.2 AU","textPreview":"19.2 AU","textChars":7,"textLines":1,"bbox":[985.73,452,84,25]}
+{"kind":"shape","id":"sh/fi9c3ets","slide":3,"bbox":[1130.77,379,1,30]}
+{"kind":"shape","id":"sh/sfitsza1","slide":3,"bbox":[1123.77,387,14,14]}
+{"kind":"textbox","id":"sh/tgru14bm","slide":3,"text":"해왕성","textPreview":"해왕성","textChars":3,"textLines":1,"bbox":[1088.77,422,84,28]}
+{"kind":"textbox","id":"sh/xkna90re","slide":3,"text":"30.1 AU","textPreview":"30.1 AU","textChars":7,"textLines":1,"bbox":[1088.77,452,84,25]}
+{"kind":"textbox","id":"sh/wje90fqt","slide":3,"text":"내행성 영역","textPreview":"내행성 영역","textChars":6,"textLines":1,"bbox":[310,522,240,32]}
+{"kind":"textbox","id":"sh/bi587a98","slide":3,"text":"상대적으로 고온이며, 암석과 금속이 응축한 영역","textPreview":"상대적으로 고온이며, 암석과 금속이 응축한 영역","textChars":26,"textLines":1,"bbox":[310,554,280,50]}
+{"kind":"textbox","id":"sh/axwry58n","slide":3,"text":"거대행성 영역","textPreview":"거대행성 영역","textChars":7,"textLines":1,"bbox":[737,522,260,32]}
+{"kind":"textbox","id":"sh/5o7adkra","slide":3,"text":"가스와 얼음이 더해져 큰 핵과 두꺼운 외피가 성장한 영역","textPreview":"가스와 얼음이 더해져 큰 핵과 두꺼운 외피가 성장한 영역","textChars":31,"textLines":1,"bbox":[737,554,345,50]}
+{"kind":"notes","id":"nt/185pvh","slide":3,"text":"근거: NASA Sun Facts. 1 AU는 태양과 지구의 평균 거리이며 약 1억 5천만 km다.\nhttps://science.nasa.gov/sun/facts/\n도식은 강의용 대수 축이다. 실제 행성 반지름과 간격은 표현하지 않는다."}
+{"kind":"slide","id":"sl/mh07um","slide":4,"title":"형성","textShapes":13}
+{"kind":"shape","id":"sh/c7apg3yp","slide":4,"bbox":[56,42,32,3]}
+{"kind":"textbox","id":"sh/b61onyh4","slide":4,"text":"형성","textPreview":"형성","textChars":2,"textLines":1,"bbox":[100,25,420,26]}
+{"kind":"textbox","id":"sh/q5s7edgj","slide":4,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[1160,28,64,24]}
+{"kind":"textbox","id":"sh/lc36tsz6","slide":4,"text":"붕괴하는 분자운이 원반과 중심별을 만든다","textPreview":"붕괴하는 분자운이 원반과 중심별을 만든다","textChars":22,"textLines":1,"bbox":[56,78,1120,58]}
+{"kind":"textbox","id":"sh/0bupknyl","slide":4,"text":"각운동량 보존은 납작한 원반을 만들고, 중력과 충돌은 미세입자를 행성 재료로 바꾼다","textPreview":"각운동량 보존은 납작한 원반을 만들고, 중력과 충돌은 미세입자를 행성 재료로 바꾼다","textChars":46,"textLines":1,"bbox":[58,143,1030,35]}
+{"kind":"shape","id":"sh/y9c7idgf","slide":4,"bbox":[706,208,56,424]}
+{"kind":"textbox","id":"sh/hgj6hozm","slide":4,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[828,229,64,35]}
+{"kind":"textbox","id":"sh/gfqp8jih","slide":4,"text":"구름 붕괴","textPreview":"구름 붕괴","textChars":5,"textLines":1,"bbox":[900,227,255,34]}
+{"kind":"textbox","id":"sh/y14b2poj","slide":4,"text":"자기중력으로 수축한 가스·먼지가 회전 속도를 높인다","textPreview":"자기중력으로 수축한 가스·먼지가 회전 속도를 높인다","textChars":28,"textLines":1,"bbox":[900,268,286,54]}
+{"kind":"shape","id":"sh/zmdcbup4","slide":4,"bbox":[828,337,326,1]}
+{"kind":"textbox","id":"sh/0nmd4z6p","slide":4,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[828,351,64,35]}
+{"kind":"textbox","id":"sh/lovud4na","slide":4,"text":"원시 원반","textPreview":"원시 원반","textChars":5,"textLines":1,"bbox":[900,349,255,34]}
+{"kind":"textbox","id":"sh/mp4v69ov","slide":4,"text":"중심에는 원시태양, 주변에는 온도와 조성이 다른 원반이 남는다","textPreview":"중심에는 원시태양, 주변에는 온도와 조성이 다른 원반이 남는다","textChars":34,"textLines":1,"bbox":[900,390,286,54]}
+{"kind":"shape","id":"sh/nqdcfu5g","slide":4,"bbox":[828,459,326,1]}
+{"kind":"textbox","id":"sh/8rmd8z61","slide":4,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[828,473,64,35]}
+{"kind":"textbox","id":"sh/9sfuh4nm","slide":4,"text":"미행성","textPreview":"미행성","textChars":3,"textLines":1,"bbox":[900,471,255,34]}
+{"kind":"textbox","id":"sh/atova9or","slide":4,"text":"충돌·응집을 반복한 고체 응집체가 중력 성장의 씨앗이 된다","textPreview":"충돌·응집을 반복한 고체 응집체가 중력 성장의 씨앗이 된다","textChars":32,"textLines":1,"bbox":[900,512,286,54]}
+{"kind":"image","id":"im/yhw7yx0f","slide":4,"name":"","alt":"Artist concept of a protoplanetary disk","bbox":[56,208,706,424]}
+{"kind":"notes","id":"nt/mh07um","slide":4,"text":"근거: NASA, How Do Planets Form?\nhttps://science.nasa.gov/exoplanets/how-do-planets-form/\n먼지 입자는 충돌·응집으로 자갈과 미행성으로 성장한다. 가스는 고체 입자의 부착을 돕는다.\n시각 자료: NASA/JPL-Caltech, Protoplanetary Disk Artist Concept (PIA20645). https://images.nasa.gov/details/PIA20645"}
+{"kind":"slide","id":"sl/iclf7y","slide":5,"title":"조성 구배","textShapes":14}
+{"kind":"shape","id":"sh/wrmpw3at","slide":5,"bbox":[56,42,32,3]}
+{"kind":"textbox","id":"sh/vqtonyto","slide":5,"text":"조성 구배","textPreview":"조성 구배","textChars":5,"textLines":1,"bbox":[100,25,420,26]}
+{"kind":"textbox","id":"sh/upk7uts3","slide":5,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[1160,28,64,24]}
+{"kind":"textbox","id":"sh/5wv6t8bq","slide":5,"text":"얼음선은 행성의 조성과 성장 속도를 가른다","textPreview":"얼음선은 행성의 조성과 성장 속도를 가른다","textChars":23,"textLines":1,"bbox":[56,78,1120,58]}
+{"kind":"textbox","id":"sh/4vmp0na5","slide":5,"text":"원반의 온도 구배가 암석 행성과 거대행성 핵의 출발 조건을 다르게 만든다","textPreview":"원반의 온도 구배가 암석 행성과 거대행성 핵의 출발 조건을 다르게 만든다","textChars":40,"textLines":1,"bbox":[58,143,1030,35]}
+{"kind":"shape","id":"sh/judoritk","slide":5,"bbox":[60,224,1120,286]}
+{"kind":"shape","id":"sh/it47ydsz","slide":5,"bbox":[60,224,490,286]}
+{"kind":"shape","id":"sh/tkfqxsbm","slide":5,"bbox":[550,224,630,286]}
+{"kind":"shape","id":"sh/sz6p4na1","slide":5,"bbox":[546,224,8,286]}
+{"kind":"shape","id":"sh/udgj6x0f","slide":5,"bbox":[117,319,96,96]}
+{"kind":"textbox","id":"sh/fepkz210","slide":5,"text":"원시태양","textPreview":"원시태양","textChars":4,"textLines":1,"bbox":[106,432,120,28]}
+{"kind":"textbox","id":"sh/gfyl8nil","slide":5,"text":"고온 영역","textPreview":"고온 영역","textChars":5,"textLines":1,"bbox":[292,258,160,36]}
+{"kind":"textbox","id":"sh/hg721sjq","slide":5,"text":"암석 · 금속 응축\n휘발성 성분은 기체 상태","textPreview":"암석 · 금속 응축 | 휘발성 성분은 기체 상태","textChars":24,"textLines":2,"bbox":[264,320,220,62]}
+{"kind":"textbox","id":"sh/2hg3ax0b","slide":5,"text":"수성 · 금성 · 지구 · 화성","textPreview":"수성 · 금성 · 지구 · 화성","textChars":17,"textLines":1,"bbox":[238,413,280,28]}
+{"kind":"textbox","id":"sh/3ipk32hw","slide":5,"text":"얼음선","textPreview":"얼음선","textChars":3,"textLines":1,"bbox":[508,530,84,27]}
+{"kind":"textbox","id":"sh/4jilc7ih","slide":5,"text":"저온 영역","textPreview":"저온 영역","textChars":5,"textLines":1,"bbox":[767,258,180,36]}
+{"kind":"textbox","id":"sh/p4r25cz2","slide":5,"text":"물·암모니아·메탄 등\n응축 가능한 얼음이 고체 질량을 더한다","textPreview":"물·암모니아·메탄 등 | 응축 가능한 얼음이 고체 질량을 더한다","textChars":33,"textLines":2,"bbox":[710,320,330,62]}
+{"kind":"textbox","id":"sh/ilwjyd07","slide":5,"text":"목성 · 토성 · 천왕성 · 해왕성","textPreview":"목성 · 토성 · 천왕성 · 해왕성","textChars":19,"textLines":1,"bbox":[692,413,380,28]}
+{"kind":"textbox","id":"sh/jm5kri1s","slide":5,"text":"수업 질문","textPreview":"수업 질문","textChars":5,"textLines":1,"bbox":[60,565,100,26]}
+{"kind":"textbox","id":"sh/nq1gzehk","slide":5,"text":"같은 원반에서 왜 지구형 행성과 거대행성은 서로 다른 질량·조성의 경로를 택했는가","textPreview":"같은 원반에서 왜 지구형 행성과 거대행성은 서로 다른 질량·조성의 경로를 택했는가","textChars":45,"textLines":1,"bbox":[164,563,960,34]}
+{"kind":"notes","id":"nt/iclf7y","slide":5,"text":"근거: NASA, How Do Planets Form?\nhttps://science.nasa.gov/exoplanets/how-do-planets-form/\nNASA는 물이 얼 수 있을 만큼 차가운 원반의 바깥 영역에서 얼음과 먼지가 거대행성 핵을 더 빨리 성장시킬 수 있다고 설명한다.\n도식은 강의 설명용 개념도이며 거리 축척을 나타내지 않는다."}
+{"kind":"slide","id":"sl/v6cbip","slide":6,"title":"조립과 재배열","textShapes":20}
+{"kind":"shape","id":"sh/ahcr6dsr","slide":6,"bbox":[56,42,32,3]}
+{"kind":"textbox","id":"sh/xk3ahsr2","slide":6,"text":"조립과 재배열","textPreview":"조립과 재배열","textChars":7,"textLines":1,"bbox":[100,25,420,26]}
+{"kind":"textbox","id":"sh/wjut8nah","slide":6,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[1160,28,64,24]}
+{"kind":"textbox","id":"sh/ne1sby90","slide":6,"text":"원반이 사라진 뒤에도 중력은 구조를 계속 바꾼다","textPreview":"원반이 사라진 뒤에도 중력은 구조를 계속 바꾼다","textChars":26,"textLines":1,"bbox":[56,78,1120,58]}
+{"kind":"textbox","id":"sh/2tsridsf","slide":6,"text":"가스의 소멸, 거대 충돌, 행성 산란과 공명이 오늘의 궤도 배열을 만든다","textPreview":"가스의 소멸, 거대 충돌, 행성 산란과 공명이 오늘의 궤도 배열을 만든다","textChars":40,"textLines":1,"bbox":[58,143,1030,35]}
+{"kind":"shape","id":"sh/pg3ad8r6","slide":6,"bbox":[92,385,1080,2]}
+{"kind":"shape","id":"sh/ofu943al","slide":6,"bbox":[118,373,24,24]}
+{"kind":"textbox","id":"sh/7a5sn294","slide":6,"text":"원반","textPreview":"원반","textChars":2,"textLines":1,"bbox":[40,273,180,34]}
+{"kind":"textbox","id":"sh/6pwbexsj","slide":6,"text":"가스·먼지","textPreview":"가스·먼지","textChars":5,"textLines":1,"bbox":[34,315,192,44]}
+{"kind":"shape","id":"sh/w7utgrux","slide":6,"bbox":[318,373,24,24]}
+{"kind":"textbox","id":"sh/h83u9wb2","slide":6,"text":"핵 성장","textPreview":"핵 성장","textChars":4,"textLines":1,"bbox":[240,273,180,34]}
+{"kind":"textbox","id":"sh/u5cbehcr","slide":6,"text":"미행성 병합","textPreview":"미행성 병합","textChars":6,"textLines":1,"bbox":[234,315,192,44]}
+{"kind":"shape","id":"sh/v6ls7mtc","slide":6,"bbox":[538,373,24,24]}
+{"kind":"textbox","id":"sh/8jatc7ul","slide":6,"text":"거대행성","textPreview":"거대행성","textChars":4,"textLines":1,"bbox":[460,273,180,34]}
+{"kind":"textbox","id":"sh/943a5cb6","slide":6,"text":"빠른 가스 획득","textPreview":"빠른 가스 획득","textChars":8,"textLines":1,"bbox":[454,315,192,44]}
+{"kind":"shape","id":"sh/mhsbahcf","slide":6,"bbox":[778,373,24,24]}
+{"kind":"textbox","id":"sh/7i1s32t0","slide":6,"text":"거대 충돌","textPreview":"거대 충돌","textChars":5,"textLines":1,"bbox":[700,273,180,34]}
+{"kind":"textbox","id":"sh/kfat87up","slide":6,"text":"지구형 행성 조립","textPreview":"지구형 행성 조립","textChars":9,"textLines":1,"bbox":[694,315,192,44]}
+{"kind":"shape","id":"sh/lgja1cba","slide":6,"bbox":[1018,373,24,24]}
+{"kind":"textbox","id":"sh/1cbq5ony","slide":6,"text":"장기 진화","textPreview":"장기 진화","textChars":5,"textLines":1,"bbox":[940,273,180,34]}
+{"kind":"textbox","id":"sh/0b29wjmd","slide":6,"text":"공명·산란·충돌","textPreview":"공명·산란·충돌","textChars":8,"textLines":1,"bbox":[934,315,192,44]}
+{"kind":"textbox","id":"sh/fat83y5s","slide":6,"text":"약 0","textPreview":"약 0","textChars":3,"textLines":1,"bbox":[91,416,100,30]}
+{"kind":"textbox","id":"sh/e9krut47","slide":6,"text":"수백만 년","textPreview":"수백만 년","textChars":5,"textLines":1,"bbox":[425,416,150,30]}
+{"kind":"textbox","id":"sh/d8bq1onm","slide":6,"text":"수천만 년","textPreview":"수천만 년","textChars":5,"textLines":1,"bbox":[706,416,150,30]}
+{"kind":"textbox","id":"sh/s7i98jmh","slide":6,"text":"46억 년","textPreview":"46억 년","textChars":5,"textLines":1,"bbox":[1050,416,120,30]}
+{"kind":"shape","id":"sh/r698ze5w","slide":6,"bbox":[92,510,1080,83]}
+{"kind":"textbox","id":"sh/q50r694b","slide":6,"text":"핵심 관점","textPreview":"핵심 관점","textChars":5,"textLines":1,"bbox":[122,532,132,28]}
+{"kind":"textbox","id":"sh/x4vad836","slide":6,"text":"태양계의 현재 모습은 ‘형성 종료’가 아니라, 초기 조건과 이후 동역학이 겹쳐 남긴 결과다","textPreview":"태양계의 현재 모습은 ‘형성 종료’가 아니라, 초기 조건과 이후 동역학이 겹쳐 남긴 결과다","textChars":50,"textLines":1,"bbox":[278,528,840,40]}
+{"kind":"notes","id":"nt/v6cbip","slide":6,"text":"근거: NASA, How Do Planets Form? 및 Solar System: Facts.\nhttps://science.nasa.gov/exoplanets/how-do-planets-form/\nhttps://science.nasa.gov/solar-system/solar-system-facts/\nNASA는 목성·토성이 태양계 첫 1천만 년 안에 빠르게 형성되었고, 암석 행성은 수천만 년에 걸쳐 형성될 수 있다고 설명한다.\n도식은 시간 규모의 상대적 설명이며 정밀 연대 모델을 대체하지 않는다."}
+{"kind":"slide","id":"sl/029x11","slide":7,"title":"내행성","textShapes":15}
+{"kind":"shape","id":"sh/5sjadcn2","slide":7,"bbox":[56,42,32,3]}
+{"kind":"textbox","id":"sh/ipsr2hob","slide":7,"text":"내행성","textPreview":"내행성","textChars":3,"textLines":1,"bbox":[100,25,420,26]}
+{"kind":"textbox","id":"sh/jq1sbm5w","slide":7,"text":"07","textPreview":"07","textChars":2,"textLines":1,"bbox":[1160,28,64,24]}
+{"kind":"textbox","id":"sh/wnq90765","slide":7,"text":"암석 행성은 같은 재료에서 서로 다른 표면을 만든다","textPreview":"암석 행성은 같은 재료에서 서로 다른 표면을 만든다","textChars":28,"textLines":1,"bbox":[56,78,1120,58]}
+{"kind":"textbox","id":"sh/xoja9cnq","slide":7,"text":"질량, 내부 열, 대기 손실, 물의 존재가 수성·금성·지구·화성의 경로를 갈라 놓았다","textPreview":"질량, 내부 열, 대기 손실, 물의 존재가 수성·금성·지구·화성의 경로를 갈라 놓았다","textChars":47,"textLines":1,"bbox":[58,143,1030,35]}
+{"kind":"textbox","id":"sh/vmhs725k","slide":7,"text":"지구","textPreview":"지구","textChars":2,"textLines":1,"bbox":[774,222,140,36]}
+{"kind":"textbox","id":"sh/gjutcbmp","slide":7,"text":"대기와 액체 물, 판구조 운동이\n장기 기후와 표면 환경을 연결한다","textPreview":"대기와 액체 물, 판구조 운동이 | 장기 기후와 표면 환경을 연결한다","textChars":36,"textLines":2,"bbox":[774,267,350,60]}
+{"kind":"shape","id":"sh/hk3alwnu","slide":7,"bbox":[83,245,16,16]}
+{"kind":"textbox","id":"sh/d43ah8vm","slide":7,"text":"수성","textPreview":"수성","textChars":2,"textLines":1,"bbox":[114,237,100,30]}
+{"kind":"textbox","id":"sh/s3uto3e1","slide":7,"text":"작은 반지름과 태양 근접성","textPreview":"작은 반지름과 태양 근접성","textChars":14,"textLines":1,"bbox":[218,239,420,47]}
+{"kind":"shape","id":"sh/r2lsfidw","slide":7,"bbox":[80,296,560,1]}
+{"kind":"shape","id":"sh/q1cbmdwb","slide":7,"bbox":[83,329,16,16]}
+{"kind":"textbox","id":"sh/5g3ad8vq","slide":7,"text":"금성","textPreview":"금성","textChars":2,"textLines":1,"bbox":[114,321,100,30]}
+{"kind":"textbox","id":"sh/4fa9k3e5","slide":7,"text":"두꺼운 CO₂ 대기와 강한 온실 효과","textPreview":"두꺼운 CO₂ 대기와 강한 온실 효과","textChars":20,"textLines":1,"bbox":[218,323,420,47]}
+{"kind":"shape","id":"sh/3e1sbyxk","slide":7,"bbox":[80,380,560,1]}
+{"kind":"shape","id":"sh/idsritwz","slide":7,"bbox":[83,413,16,16]}
+{"kind":"textbox","id":"sh/pcnapsvu","slide":7,"text":"지구","textPreview":"지구","textChars":2,"textLines":1,"bbox":[114,405,100,30]}
+{"kind":"textbox","id":"sh/obetwne9","slide":7,"text":"물·대기·지질 순환의 결합","textPreview":"물·대기·지질 순환의 결합","textChars":14,"textLines":1,"bbox":[218,407,420,47]}
+{"kind":"shape","id":"sh/8fmdsbml","slide":7,"bbox":[80,464,560,1]}
+{"kind":"shape","id":"sh/9gvulg36","slide":7,"bbox":[83,497,16,16]}
+{"kind":"textbox","id":"sh/md4vq14f","slide":7,"text":"화성","textPreview":"화성","textChars":2,"textLines":1,"bbox":[114,489,100,30]}
+{"kind":"textbox","id":"sh/nedcj6l0","slide":7,"text":"얇아진 대기와 과거 수성 환경의 흔적","textPreview":"얇아진 대기와 과거 수성 환경의 흔적","textChars":20,"textLines":1,"bbox":[218,491,420,47]}
+{"kind":"textbox","id":"sh/0bmdormp","slide":7,"text":"비교의 단위는 ‘지구와 닮았는가’가 아니라, 각 행성이 열과 휘발성 성분을 어떻게 잃고 보존했는가다","textPreview":"비교의 단위는 ‘지구와 닮았는가’가 아니라, 각 행성이 열과 휘발성 성분을 어떻게 잃고 보존했는가다","textChars":55,"textLines":1,"bbox":[80,605,1040,30]}
+{"kind":"image","id":"im/nq5g3q54","slide":7,"name":"","alt":"Blue Marble view of Earth","bbox":[746,204,460,438]}
+{"kind":"notes","id":"nt/029x11","slide":7,"text":"근거: NASA Earth Facts.\nhttps://science.nasa.gov/earth/facts/\nNASA는 지구가 약 45억 년 전 태양계 물질의 중력적 응집으로 형성되었으며 핵·맨틀·지각을 가진 암석 행성이라고 설명한다.\n시각 자료: NASA/NOAA/GSFC/Suomi NPP/VIIRS, Blue Marble 2012. https://images.nasa.gov/details/GSFC_20171208_Archive_e001386"}
+{"kind":"slide","id":"sl/indkxk","slide":8,"title":"거대행성","textShapes":11}
+{"kind":"shape","id":"sh/jylkfm54","slide":8,"bbox":[56,42,32,3]}
+{"kind":"textbox","id":"sh/kzul87mp","slide":8,"text":"거대행성","textPreview":"거대행성","textChars":4,"textLines":1,"bbox":[100,25,420,26]}
+{"kind":"textbox","id":"sh/5032hcna","slide":8,"text":"08","textPreview":"08","textChars":2,"textLines":1,"bbox":[1160,28,64,24]}
+{"kind":"textbox","id":"sh/a9s32x4n","slide":8,"text":"목성은 행성계의 속도 분포와 경계를 바꾼다","textPreview":"목성은 행성계의 속도 분포와 경계를 바꾼다","textChars":23,"textLines":1,"bbox":[56,78,1120,58]}
+{"kind":"textbox","id":"sh/va1kb258","slide":8,"text":"가장 큰 행성의 중력은 소천체의 공명, 산란, 충돌률에 지속적으로 작용한다","textPreview":"가장 큰 행성의 중력은 소천체의 공명, 산란, 충돌률에 지속적으로 작용한다","textChars":41,"textLines":1,"bbox":[58,143,1030,35]}
+{"kind":"shape","id":"sh/xc32dcne","slide":8,"bbox":[640,232,2,0]}
+{"kind":"textbox","id":"sh/u5w3e14r","slide":8,"text":"질량","textPreview":"질량","textChars":2,"textLines":1,"bbox":[686,243,120,33]}
+{"kind":"textbox","id":"sh/f654765c","slide":8,"text":"목성은 원반에서 일찍 성장한 큰 중력 섭동원이다","textPreview":"목성은 원반에서 일찍 성장한 큰 중력 섭동원이다","textChars":26,"textLines":1,"bbox":[826,242,342,58]}
+{"kind":"textbox","id":"sh/3axoj65w","slide":8,"text":"공명","textPreview":"공명","textChars":2,"textLines":1,"bbox":[686,355,120,33]}
+{"kind":"textbox","id":"sh/294na1ob","slide":8,"text":"소행성대의 빈틈과 밀집 구조는 주기비가 만드는 장기 패턴을 보여 준다","textPreview":"소행성대의 빈틈과 밀집 구조는 주기비가 만드는 장기 패턴을 보여 준다","textChars":38,"textLines":1,"bbox":[826,354,342,58]}
+{"kind":"textbox","id":"sh/pcf6lwnm","slide":8,"text":"산란","textPreview":"산란","textChars":2,"textLines":1,"bbox":[686,467,120,33]}
+{"kind":"textbox","id":"sh/ob65cr6h","slide":8,"text":"소천체의 궤도 에너지와 기울기를 바꾸며 외부 저장고와 내부 태양계를 연결한다","textPreview":"소천체의 궤도 에너지와 기울기를 바꾸며 외부 저장고와 내부 태양계를 연결한다","textChars":42,"textLines":1,"bbox":[826,466,342,58]}
+{"kind":"textbox","id":"sh/bexon65s","slide":8,"text":"Juno의 근접 관측은 거대행성을 단순한 ‘가스 공’이 아니라\n대기 흐름·자기장·위성계를 가진 복합 동역학계로 읽게 한다","textPreview":"Juno의 근접 관측은 거대행성을 단순한 ‘가스 공’이 아니라 | 대기 흐름·자기장·위성계를 가진 복합 동역학계로 읽게 한다","textChars":67,"textLines":2,"bbox":[660,566,500,54]}
+{"kind":"image","id":"im/dgz29436","slide":8,"name":"","alt":"Crescent Jupiter with Great Red Spot from Juno","bbox":[56,202,520,442]}
+{"kind":"notes","id":"nt/indkxk","slide":8,"text":"근거: NASA Solar System Exploration 및 Jupiter resources.\nhttps://science.nasa.gov/solar-system/\n시각 자료: NASA/JPL-Caltech/SwRI/MSSS; Roman Tkachenko, Crescent Jupiter with the Great Red Spot (PIA21376). https://images.nasa.gov/details/PIA21376\n이미지는 JunoCam 데이터 기반 시민과학 처리 결과이며 원본 저작권 표기를 따른다."}
+{"kind":"slide","id":"sl/iz7w5a","slide":9,"title":"원반 물리","textShapes":9}
+{"kind":"shape","id":"sh/jy9kva1g","slide":9,"bbox":[56,42,32,3]}
+{"kind":"textbox","id":"sh/4zi14f21","slide":9,"text":"원반 물리","textPreview":"원반 물리","textChars":5,"textLines":1,"bbox":[100,25,420,26]}
+{"kind":"textbox","id":"sh/5kb2xkjm","slide":9,"text":"09","textPreview":"09","textChars":2,"textLines":1,"bbox":[1160,28,64,24]}
+{"kind":"textbox","id":"sh/6lk36pk7","slide":9,"text":"토성의 고리는 축소된 원반 물리 실험실","textPreview":"토성의 고리는 축소된 원반 물리 실험실","textChars":21,"textLines":1,"bbox":[56,78,1120,58]}
+{"kind":"textbox","id":"sh/rmtkzu1s","slide":9,"text":"수많은 얼음 입자의 충돌, 중력, 파동이 행성 고리의 경계와 무늬를 만든다","textPreview":"수많은 얼음 입자의 충돌, 중력, 파동이 행성 고리의 경계와 무늬를 만든다","textChars":41,"textLines":1,"bbox":[58,143,1030,35]}
+{"kind":"shape","id":"sh/tob21kji","slide":9,"bbox":[555,590,657,54]}
+{"kind":"textbox","id":"sh/epk3apk3","slide":9,"text":"Cassini가 본 고리는 밝은 장식이 아니라, 미세입자의 집단 운동이 드러난 구조다","textPreview":"Cassini가 본 고리는 밝은 장식이 아니라, 미세입자의 집단 운동이 드러난 구조다","textChars":47,"textLines":1,"bbox":[588,606,584,22]}
+{"kind":"textbox","id":"sh/fqtk3u1o","slide":9,"text":"입자 원반","textPreview":"입자 원반","textChars":5,"textLines":1,"bbox":[66,248,230,36]}
+{"kind":"textbox","id":"sh/butk3mxw","slide":9,"text":"고리는 얇지만 수많은 입자가 서로 충돌하는 집단계다. 개별 입자의 궤도 변화가 거시적 띠와 파동으로 나타난다.","textPreview":"고리는 얇지만 수많은 입자가 서로 충돌하는 집단계다. 개별 입자의 궤도 변화가 거시적 띠와 파동으로 나타난다.","textChars":61,"textLines":1,"bbox":[66,302,405,92]}
+{"kind":"shape","id":"sh/qtkjahgb","slide":9,"bbox":[66,430,410,2]}
+{"kind":"textbox","id":"sh/dwb25wfm","slide":9,"text":"공명과 경계","textPreview":"공명과 경계","textChars":6,"textLines":1,"bbox":[66,457,260,36]}
+{"kind":"textbox","id":"sh/cv21cre1","slide":9,"text":"위성의 반복 중력 섭동은 특정 반지름에 구조를 남긴다. 원시 행성 원반에서도 같은 질문이 더 큰 스케일로 등장한다.","textPreview":"위성의 반복 중력 섭동은 특정 반지름에 구조를 남긴다. 원시 행성 원반에서도 같은 질문이 더 큰 스케일로 등장한다.","textChars":64,"textLines":1,"bbox":[66,511,405,92]}
+{"kind":"image","id":"im/d0zydon6","slide":9,"name":"","alt":"Saturn's rings and shadow from Cassini","bbox":[555,200,657,444]}
+{"kind":"notes","id":"nt/iz7w5a","slide":9,"text":"시각 자료: NASA/JPL-Caltech/Space Science Institute, The Edge of the Night (PIA17199). https://images.nasa.gov/details/PIA17199\nCassini는 2006년 11월 촬영한 모자이크에서 토성의 그림자와 고리 입자의 조명 차이를 기록했다.\n강의 연결: 충돌 원반과 공명 구조는 원시 행성 원반의 집단 동역학을 설명하는 비교 사례다."}
+{"kind":"slide","id":"sl/tdhim3","slide":10,"title":"위성계","textShapes":10}
+{"kind":"shape","id":"sh/jylcni9k","slide":10,"bbox":[56,42,32,3]}
+{"kind":"textbox","id":"sh/kzutgna5","slide":10,"text":"위성계","textPreview":"위성계","textChars":3,"textLines":1,"bbox":[100,25,420,26]}
+{"kind":"textbox","id":"sh/l03upsra","slide":10,"text":"10","textPreview":"10","textChars":2,"textLines":1,"bbox":[1160,28,64,24]}
+{"kind":"textbox","id":"sh/a9cbatsn","slide":10,"text":"생명가능성의 조건은 ‘별에서의 거리’만으로 정해지지 않는다","textPreview":"생명가능성의 조건은 ‘별에서의 거리’만으로 정해지지 않는다","textChars":32,"textLines":1,"bbox":[56,78,1120,58]}
+{"kind":"textbox","id":"sh/balsjy98","slide":10,"text":"얼음 위성에서는 조석 가열과 내부 화학이 액체 물의 가능성을 넓힌다","textPreview":"얼음 위성에서는 조석 가열과 내부 화학이 액체 물의 가능성을 넓힌다","textChars":37,"textLines":1,"bbox":[58,143,1030,35]}
+{"kind":"shape","id":"sh/xc3ul8re","slide":10,"bbox":[622,227,22,22]}
+{"kind":"shape","id":"sh/u5wbmxs7","slide":10,"bbox":[655,238,96,2]}
+{"kind":"textbox","id":"sh/v65cv29s","slide":10,"text":"중력 변화","textPreview":"중력 변화","textChars":5,"textLines":1,"bbox":[764,220,214,34]}
+{"kind":"textbox","id":"sh/f65o7q10","slide":10,"text":"타원 궤도와 공명은 위성 내부에 반복 변형을 준다","textPreview":"타원 궤도와 공명은 위성 내부에 반복 변형을 준다","textChars":27,"textLines":1,"bbox":[764,262,380,52]}
+{"kind":"shape","id":"sh/u5w7elkf","slide":10,"bbox":[622,361,22,22]}
+{"kind":"shape","id":"sh/hsn69gj6","slide":10,"bbox":[655,372,96,2]}
+{"kind":"textbox","id":"sh/g7epgv2l","slide":10,"text":"조석 가열","textPreview":"조석 가열","textChars":5,"textLines":1,"bbox":[764,354,214,34]}
+{"kind":"textbox","id":"sh/3u5obq1w","slide":10,"text":"마찰 열은 얼음 껍질 아래 액체층을 유지할 에너지원을 제공할 수 있다","textPreview":"마찰 열은 얼음 껍질 아래 액체층을 유지할 에너지원을 제공할 수 있다","textChars":38,"textLines":1,"bbox":[764,396,380,52]}
+{"kind":"shape","id":"sh/2tw7il0b","slide":10,"bbox":[622,495,22,22]}
+{"kind":"shape","id":"sh/pw76d0j2","slide":10,"bbox":[655,506,96,2]}
+{"kind":"textbox","id":"sh/4vepkvih","slide":10,"text":"화학적 구배","textPreview":"화학적 구배","textChars":6,"textLines":1,"bbox":[764,488,260,34]}
+{"kind":"textbox","id":"sh/rypofa18","slide":10,"text":"물·암석 상호작용과 산화환원 반응은 탐사 우선순위를 만든다","textPreview":"물·암석 상호작용과 산화환원 반응은 탐사 우선순위를 만든다","textChars":32,"textLines":1,"bbox":[764,530,380,52]}
+{"kind":"image","id":"im/xo3y1cz6","slide":10,"name":"","alt":"Jovian family portrait from Juno","bbox":[56,212,524,406]}
+{"kind":"notes","id":"nt/tdhim3","slide":10,"text":"근거: NASA Solar System Exploration, Ocean Worlds resources.\nhttps://science.nasa.gov/solar-system/\n강의 도식은 조석 가열의 개념 경로를 나타낸다. 특정 위성의 해양 존재를 이 슬라이드만으로 단정하지 않는다.\n시각 자료: NASA/JPL-Caltech/SwRI/MSSS, Jovian Family Portrait (PIA25966). https://images.nasa.gov/details/PIA25966"}
+{"kind":"slide","id":"sl/7w647g","slide":11,"title":"소천체","textShapes":10}
+{"kind":"shape","id":"sh/07adc36l","slide":11,"bbox":[56,42,32,3]}
+{"kind":"textbox","id":"sh/z61c3y50","slide":11,"text":"소천체","textPreview":"소천체","textChars":3,"textLines":1,"bbox":[100,25,420,26]}
+{"kind":"textbox","id":"sh/e5sbatof","slide":11,"text":"11","textPreview":"11","textChars":2,"textLines":1,"bbox":[1160,28,64,24]}
+{"kind":"textbox","id":"sh/d4ju1onu","slide":11,"text":"소행성·혜성은 형성 당시의 재료와 동역학을 보존한다","textPreview":"소행성·혜성은 형성 당시의 재료와 동역학을 보존한다","textChars":28,"textLines":1,"bbox":[56,78,1120,58]}
+{"kind":"textbox","id":"sh/cjat8j69","slide":11,"text":"행성이 되지 못한 물질은 오히려 태양계 초기 조건을 읽는 기록 보관소가 된다","textPreview":"행성이 되지 못한 물질은 오히려 태양계 초기 조건을 읽는 기록 보관소가 된다","textChars":42,"textLines":1,"bbox":[58,143,1030,35]}
+{"kind":"textbox","id":"sh/qhsb69oj","slide":11,"text":"암석성 잔존물","textPreview":"암석성 잔존물","textChars":7,"textLines":1,"bbox":[68,239,260,35]}
+{"kind":"textbox","id":"sh/pgzuxony","slide":11,"text":"소행성대는 행성 형성이 완결되지 않았던 영역의 질량과 충돌 이력을 품고 있다.","textPreview":"소행성대는 행성 형성이 완결되지 않았던 영역의 질량과 충돌 이력을 품고 있다.","textChars":43,"textLines":1,"bbox":[68,288,490,58]}
+{"kind":"shape","id":"sh/4fqt4j6d","slide":11,"bbox":[68,382,520,2]}
+{"kind":"textbox","id":"sh/edwvats3","slide":11,"text":"휘발성 잔존물","textPreview":"휘발성 잔존물","textChars":7,"textLines":1,"bbox":[68,411,260,35]}
+{"kind":"textbox","id":"sh/fepwjy9o","slide":11,"text":"혜성과 외부 태양계 소천체는 차가운 원반 영역의 얼음, 유기물, 궤도 교란 기록을 운반한다.","textPreview":"혜성과 외부 태양계 소천체는 차가운 원반 영역의 얼음, 유기물, 궤도 교란 기록을 운반한다.","textChars":51,"textLines":1,"bbox":[68,460,490,58]}
+{"kind":"textbox","id":"sh/gfydc3a9","slide":11,"text":"왜 지금 소천체를 탐사하는가","textPreview":"왜 지금 소천체를 탐사하는가","textChars":15,"textLines":1,"bbox":[68,552,330,30]}
+{"kind":"textbox","id":"sh/1g7eloru","slide":11,"text":"원시 물질을 직접 분석하면 원반 모델과 행성 이동 가설을 검증할 수 있다","textPreview":"원시 물질을 직접 분석하면 원반 모델과 행성 이동 가설을 검증할 수 있다","textChars":40,"textLines":1,"bbox":[68,586,540,40]}
+{"kind":"image","id":"im/2t8365gb","slide":11,"name":"","alt":"Illustration of asteroid belt evolution scenarios","bbox":[686,204,520,426]}
+{"kind":"notes","id":"nt/7w647g","slide":11,"text":"근거: NASA, Asteroids, Comets & Meteors.\nhttps://science.nasa.gov/asteroids-comets-meteors/\nNASA는 소행성·혜성·유성체를 약 46억 년 전 태양계 형성에서 남은 암석·얼음·금속 조각으로 설명한다.\n시각 자료: NASA/JPL-Caltech, Scenarios for the Evolution of Asteroid Belts (PIA16212). https://images.nasa.gov/details/PIA16212"}
+{"kind":"slide","id":"sl/05owk7","slide":12,"title":"외부 태양계","textShapes":10}
+{"kind":"shape","id":"sh/3y5gf6hs","slide":12,"bbox":[56,42,32,3]}
+{"kind":"textbox","id":"sh/4zexobyd","slide":12,"text":"외부 태양계","textPreview":"외부 태양계","textChars":6,"textLines":1,"bbox":[100,25,420,26]}
+{"kind":"textbox","id":"sh/50nyhgzy","slide":12,"text":"12","textPreview":"12","textChars":2,"textLines":1,"bbox":[1160,28,64,24]}
+{"kind":"textbox","id":"sh/q1wfqlgj","slide":12,"text":"카이퍼 벨트는 차가운 원반의 화석 저장고","textPreview":"카이퍼 벨트는 차가운 원반의 화석 저장고","textChars":22,"textLines":1,"bbox":[56,78,1120,58]}
+{"kind":"textbox","id":"sh/rm5gjqh4","slide":12,"text":"해왕성 바깥의 얼음 천체는 외부 태양계 형성과 행성 이동 가설을 시험할 표본을 제공한다","textPreview":"해왕성 바깥의 얼음 천체는 외부 태양계 형성과 행성 이동 가설을 시험할 표본을 제공한다","textChars":48,"textLines":1,"bbox":[58,143,1030,35]}
+{"kind":"textbox","id":"sh/donyl0zu","slide":12,"text":"Pluto와 Arrokoth","textPreview":"Pluto와 Arrokoth","textChars":15,"textLines":1,"bbox":[640,234,400,38]}
+{"kind":"textbox","id":"sh/65sfe1gz","slide":12,"text":"New Horizons의 근접 비행은 멀리 있는 작은 천체가 지질적으로도, 조성적으로도 얼마나 다양할 수 있는지 보여 주었다.","textPreview":"New Horizons의 근접 비행은 멀리 있는 작은 천체가 지질적으로도, 조성적으로도 얼마나 다양할 수 있는지 보여 주었다.","textChars":70,"textLines":1,"bbox":[640,290,485,77]}
+{"kind":"shape","id":"sh/7qlg7mhk","slide":12,"bbox":[640,401,476,2]}
+{"kind":"textbox","id":"sh/rqd4r2hs","slide":12,"text":"동역학적 분류","textPreview":"동역학적 분류","textChars":7,"textLines":1,"bbox":[640,432,300,35]}
+{"kind":"textbox","id":"sh/qpk3ixg7","slide":12,"text":"공명 천체, 산란 원반, 고전적 카이퍼 벨트의 궤도 분포는 해왕성의 초기 진화를 역으로 제한한다.","textPreview":"공명 천체, 산란 원반, 고전적 카이퍼 벨트의 궤도 분포는 해왕성의 초기 진화를 역으로 제한한다.","textChars":54,"textLines":1,"bbox":[640,481,484,77]}
+{"kind":"textbox","id":"sh/dcvmtszy","slide":12,"text":"한 장의 명제","textPreview":"한 장의 명제","textChars":7,"textLines":1,"bbox":[640,590,130,27]}
+{"kind":"textbox","id":"sh/srmlk7yd","slide":12,"text":"가장 멀리 있는 작은 천체가 태양계 역사에서 가장 오래된 문장을 남긴다","textPreview":"가장 멀리 있는 작은 천체가 태양계 역사에서 가장 오래된 문장을 남긴다","textChars":39,"textLines":1,"bbox":[788,587,370,32]}
+{"kind":"image","id":"im/54je10zq","slide":12,"name":"","alt":"Pluto surface seen by New Horizons","bbox":[56,209,520,423]}
+{"kind":"notes","id":"nt/05owk7","slide":12,"text":"근거: NASA, Kuiper Belt.\nhttps://science.nasa.gov/solar-system/kuiper-belt/\nNASA는 카이퍼 벨트를 해왕성 궤도 너머로 펼쳐진 도넛 모양의 얼음 천체 영역으로 설명하며, Pluto와 Arrokoth를 포함한다.\n시각 자료: NASA/JHUAPL/SwRI, A Heart on Pluto (PIA19702). https://images.nasa.gov/details/PIA19702"}
+{"kind":"slide","id":"sl/bsdje0","slide":13,"title":"태양권","textShapes":11}
+{"kind":"shape","id":"sh/al8j290f","slide":13,"bbox":[56,42,32,3]}
+{"kind":"textbox","id":"sh/xoz2xozq","slide":13,"text":"태양권","textPreview":"태양권","textChars":3,"textLines":1,"bbox":[100,25,420,26]}
+{"kind":"textbox","id":"sh/cnq14ji5","slide":13,"text":"13","textPreview":"13","textChars":2,"textLines":1,"bbox":[1160,28,64,24]}
+{"kind":"textbox","id":"sh/nih0reho","slide":13,"text":"태양계의 물리적 경계는 행성 궤도보다 더 멀리 있다","textPreview":"태양계의 물리적 경계는 행성 궤도보다 더 멀리 있다","textChars":28,"textLines":1,"bbox":[56,78,1120,58]}
+{"kind":"textbox","id":"sh/2h8jy903","slide":13,"text":"태양풍이 만드는 태양권은 성간매질과 맞닿으며, Voyager가 그 경계를 직접 측정했다","textPreview":"태양풍이 만드는 태양권은 성간매질과 맞닿으며, Voyager가 그 경계를 직접 측정했다","textChars":48,"textLines":1,"bbox":[58,143,1030,35]}
+{"kind":"shape","id":"sh/pkzit4zu","slide":13,"bbox":[64,218,670,400]}
+{"kind":"shape","id":"sh/ojq10ji9","slide":13,"bbox":[132,276,440,250]}
+{"kind":"shape","id":"sh/7e1k3yh8","slide":13,"bbox":[180,305,338,192]}
+{"kind":"shape","id":"sh/mdsjat0n","slide":13,"bbox":[322,380,44,44]}
+{"kind":"textbox","id":"sh/0bi5cb25","slide":13,"text":"태양","textPreview":"태양","textChars":2,"textLines":1,"bbox":[321,436,55,26]}
+{"kind":"textbox","id":"sh/1cr6lg3q","slide":13,"text":"태양풍 지배 영역","textPreview":"태양풍 지배 영역","textChars":9,"textLines":1,"bbox":[286,274,210,28]}
+{"kind":"textbox","id":"sh/e90na1kz","slide":13,"text":"종단 충격파","textPreview":"종단 충격파","textChars":6,"textLines":1,"bbox":[94,476,120,28]}
+{"kind":"textbox","id":"sh/za9oj6lk","slide":13,"text":"태양권계면","textPreview":"태양권계면","textChars":5,"textLines":1,"bbox":[516,522,135,28]}
+{"kind":"textbox","id":"sh/cny58b29","slide":13,"text":"성간 공간","textPreview":"성간 공간","textChars":5,"textLines":1,"bbox":[85,246,120,28]}
+{"kind":"textbox","id":"sh/qlgn61k3","slide":13,"text":"Voyager 1: 2012\nVoyager 2: 2018","textPreview":"Voyager 1: 2012 | Voyager 2: 2018","textChars":31,"textLines":2,"bbox":[808,552,310,58]}
+{"kind":"textbox","id":"sh/rmpof6lo","slide":13,"text":"두 탐사선은 태양권 바깥에서 성간 플라스마와 자기장을 측정하는 유일한 인공물이다","textPreview":"두 탐사선은 태양권 바깥에서 성간 플라스마와 자기장을 측정하는 유일한 인공물이다","textChars":44,"textLines":1,"bbox":[808,620,360,42]}
+{"kind":"image","id":"im/e5of6l4n","slide":13,"name":"","alt":"Voyager 1 Pale Blue Dot image of Earth","bbox":[808,235,358,290]}
+{"kind":"notes","id":"nt/bsdje0","slide":13,"text":"근거: NASA, Voyager Interstellar Mission.\nhttps://science.nasa.gov/mission/voyager/interstellar-mission/\nVoyager 1은 2012년, Voyager 2는 2018년 태양권계면을 통과했다. 두 탐사선은 태양권 밖에서 운용된 유일한 우주선이다.\n시각 자료: NASA/JPL, Solar System Portrait - Earth as Pale Blue Dot (PIA00452). https://images.nasa.gov/details/PIA00452\n도식은 태양권 경계의 개념적 구조이며 거리 축척을 나타내지 않는다."}
+{"kind":"slide","id":"sl/ceaz1v","slide":14,"title":"증거와 탐사","textShapes":15}
+{"kind":"shape","id":"sh/u5szqp4b","slide":14,"bbox":[56,42,32,3]}
+{"kind":"textbox","id":"sh/hsji143m","slide":14,"text":"증거와 탐사","textPreview":"증거와 탐사","textChars":6,"textLines":1,"bbox":[100,25,420,26]}
+{"kind":"textbox","id":"sh/g7ahszmh","slide":14,"text":"14","textPreview":"14","textChars":2,"textLines":1,"bbox":[1160,28,64,24]}
+{"kind":"textbox","id":"sh/721gvulk","slide":14,"text":"탐사는 사진을 넘어서 궤도·조성·장(場)을 측정한다","textPreview":"탐사는 사진을 넘어서 궤도·조성·장(場)을 측정한다","textChars":28,"textLines":1,"bbox":[56,78,1120,58]}
+{"kind":"textbox","id":"sh/618zmp4z","slide":14,"text":"한 번의 이미지보다, 시간에 걸친 궤적과 다중 기기의 데이터가 모델을 바꾼다","textPreview":"한 번의 이미지보다, 시간에 걸친 궤적과 다중 기기의 데이터가 모델을 바꾼다","textChars":42,"textLines":1,"bbox":[58,143,1030,35]}
+{"kind":"textbox","id":"sh/83ahozm5","slide":14,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[65,235,46,30]}
+{"kind":"textbox","id":"sh/ryl0rel4","slide":14,"text":"원격 관측","textPreview":"원격 관측","textChars":5,"textLines":1,"bbox":[125,232,250,34]}
+{"kind":"textbox","id":"sh/qxczy9kj","slide":14,"text":"분광, 광도곡선, 열복사로 대기·표면·궤도 정보를 얻는다","textPreview":"분광, 광도곡선, 열복사로 대기·표면·궤도 정보를 얻는다","textChars":31,"textLines":1,"bbox":[125,276,500,50]}
+{"kind":"shape","id":"sh/8fqt4zq1","slide":14,"bbox":[65,342,560,1]}
+{"kind":"textbox","id":"sh/9gzud47m","slide":14,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[65,355,46,30]}
+{"kind":"textbox","id":"sh/md8b2p8b","slide":14,"text":"근접 비행","textPreview":"근접 비행","textChars":5,"textLines":1,"bbox":[125,352,250,34]}
+{"kind":"textbox","id":"sh/7ehcbupg","slide":14,"text":"중력장·자기장·입자 계측이 세계의 내부와 환경을 드러낸다","textPreview":"중력장·자기장·입자 계측이 세계의 내부와 환경을 드러낸다","textChars":31,"textLines":1,"bbox":[125,396,500,50]}
+{"kind":"shape","id":"sh/kb6t0zq5","slide":14,"bbox":[65,462,560,1]}
+{"kind":"textbox","id":"sh/lczu947q","slide":14,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[65,475,46,30]}
+{"kind":"textbox","id":"sh/y9obyp8z","slide":14,"text":"시료 분석","textPreview":"시료 분석","textChars":5,"textLines":1,"bbox":[125,472,250,34]}
+{"kind":"textbox","id":"sh/zaxc7upk","slide":14,"text":"동위원소와 광물 조성은 형성 시점과 물질 기원을 제한한다","textPreview":"동위원소와 광물 조성은 형성 시점과 물질 기원을 제한한다","textChars":31,"textLines":1,"bbox":[125,516,500,50]}
+{"kind":"textbox","id":"sh/cn6twfqt","slide":14,"text":"강의 운영 팁","textPreview":"강의 운영 팁","textChars":7,"textLines":1,"bbox":[66,598,125,28]}
+{"kind":"textbox","id":"sh/xofu5k7e","slide":14,"text":"각 슬라이드의 예쁜 이미지 뒤에 어떤 측정량이 숨어 있는지 학생에게 되묻는다","textPreview":"각 슬라이드의 예쁜 이미지 뒤에 어떤 측정량이 숨어 있는지 학생에게 되묻는다","textChars":42,"textLines":1,"bbox":[204,596,470,34]}
+{"kind":"image","id":"im/gj6ho3u9","slide":14,"name":"","alt":"Earth between Saturn's rings viewed by Cassini","bbox":[732,201,474,432]}
+{"kind":"notes","id":"nt/ceaz1v","slide":14,"text":"근거: NASA Solar System Exploration. https://science.nasa.gov/solar-system/\nNASA의 Eyes on the Solar System은 탐사 데이터와 이미지를 사용해 태양계의 시뮬레이션 뷰를 제공한다.\n시각 자료: NASA/JPL-Caltech/Space Science Institute, Earth Between the Rings of Saturn (PIA21445). https://images.nasa.gov/details/PIA21445"}
+{"kind":"slide","id":"sl/04b3nx","slide":15,"title":"외계행성 비교","textShapes":10}
+{"kind":"shape","id":"sh/9ob6pcne","slide":15,"bbox":[56,42,32,3]}
+{"kind":"textbox","id":"sh/ml0nuh4n","slide":15,"text":"외계행성 비교","textPreview":"외계행성 비교","textChars":7,"textLines":1,"bbox":[100,25,420,26]}
+{"kind":"textbox","id":"sh/nm9onm58","slide":15,"text":"15","textPreview":"15","textChars":2,"textLines":1,"bbox":[1160,28,64,24]}
+{"kind":"textbox","id":"sh/wb250rmp","slide":15,"text":"태양계는 행성계 이론을 검증하는 하나의 표본이다","textPreview":"태양계는 행성계 이론을 검증하는 하나의 표본이다","textChars":26,"textLines":1,"bbox":[56,78,1120,58]}
+{"kind":"textbox","id":"sh/xcb6tw3a","slide":15,"text":"외계행성의 다양한 궤도 구조는 우리 태양계를 일반적 결과가 아니라 비교 기준으로 보게 한다","textPreview":"외계행성의 다양한 궤도 구조는 우리 태양계를 일반적 결과가 아니라 비교 기준으로 보게 한다","textChars":50,"textLines":1,"bbox":[58,143,1030,35]}
+{"kind":"textbox","id":"sh/batormlk","slide":15,"text":"태양계에서 묻는 질문","textPreview":"태양계에서 묻는 질문","textChars":11,"textLines":1,"bbox":[66,233,400,36]}
+{"kind":"textbox","id":"sh/kf2p4bm1","slide":15,"text":"왜 거대행성은 멀리 있고, 왜 내행성은 비교적 넓게 떨어져 있으며, 왜 지구형 행성은 소수인가","textPreview":"왜 거대행성은 멀리 있고, 왜 내행성은 비교적 넓게 떨어져 있으며, 왜 지구형 행성은 소수인가","textChars":52,"textLines":1,"bbox":[66,285,508,78]}
+{"kind":"shape","id":"sh/lgv6xw3m","slide":15,"bbox":[66,403,540,2]}
+{"kind":"textbox","id":"sh/5k7a9orq","slide":15,"text":"외계행성이 주는 비교","textPreview":"외계행성이 주는 비교","textChars":11,"textLines":1,"bbox":[66,437,400,36]}
+{"kind":"textbox","id":"sh/4zyt0jq5","slide":15,"text":"공명 사슬, 가까운 궤도의 행성, 다른 질량 분포는 초기 원반과 이동 과정의 가능한 경로를 확장한다","textPreview":"공명 사슬, 가까운 궤도의 행성, 다른 질량 분포는 초기 원반과 이동 과정의 가능한 경로를 확장한다","textChars":55,"textLines":1,"bbox":[66,489,508,78]}
+{"kind":"textbox","id":"sh/jyps7e90","slide":15,"text":"결론","textPreview":"결론","textChars":2,"textLines":1,"bbox":[66,608,72,28]}
+{"kind":"textbox","id":"sh/ixgbyt8f","slide":15,"text":"태양계는 유일한 정답이 아니라, 세밀하게 측정할 수 있는 기준 실험이다","textPreview":"태양계는 유일한 정답이 아니라, 세밀하게 측정할 수 있는 기준 실험이다","textChars":39,"textLines":1,"bbox":[153,605,470,32]}
+{"kind":"image","id":"im/nqps7i10","slide":15,"name":"","alt":"Artist illustration of the K2-138 planetary system","bbox":[690,220,510,390]}
+{"kind":"notes","id":"nt/04b3nx","slide":15,"text":"근거: NASA, How Do Planets Form? https://science.nasa.gov/exoplanets/how-do-planets-form/\nNASA는 행성계를 하나 이상의 행성뿐 아니라 왜행성, 소행성, 자연위성, 유성체, 혜성을 포함할 수 있는 중력 결합된 천체 집합으로 정의한다.\n시각 자료: NASA/JPL-Caltech, K2-138 6 Planets Artwork (PIA23002). https://images.nasa.gov/details/PIA23002"}
+{"kind":"slide","id":"sl/w4i3fx","slide":16,"title":"세 가지 세미나 질문","textShapes":8}
+{"kind":"shape","id":"sh/l03ad8vm","slide":16,"bbox":[58,112,72,4]}
+{"kind":"textbox","id":"sh/yxsritcv","slide":16,"text":"세 가지 세미나 질문","textPreview":"세 가지 세미나 질문","textChars":11,"textLines":1,"bbox":[58,150,700,60]}
+{"kind":"textbox","id":"sh/zy1sbydg","slide":16,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[62,273,58,32]}
+{"kind":"textbox","id":"sh/cva9gjup","slide":16,"text":"원시 원반의 조성 구배만으로 암석 행성과 거대행성의 차이를 충분히 설명할 수 있는가","textPreview":"원시 원반의 조성 구배만으로 암석 행성과 거대행성의 차이를 충분히 설명할 수 있는가","textChars":46,"textLines":1,"bbox":[156,268,880,58]}
+{"kind":"shape","id":"sh/dwja9ova","slide":16,"bbox":[62,349,1040,2]}
+{"kind":"textbox","id":"sh/qtsretwz","slide":16,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[62,383,58,32]}
+{"kind":"textbox","id":"sh/bu1s7edk","slide":16,"text":"행성 이동과 공명은 소행성대·카이퍼 벨트의 분포에 어떤 관측 가능한 흔적을 남겼는가","textPreview":"행성 이동과 공명은 소행성대·카이퍼 벨트의 분포에 어떤 관측 가능한 흔적을 남겼는가","textChars":46,"textLines":1,"bbox":[156,378,880,58]}
+{"kind":"shape","id":"sh/o7q9cjet","slide":16,"bbox":[62,459,1040,2]}
+{"kind":"textbox","id":"sh/p8za5ove","slide":16,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[62,493,58,32]}
+{"kind":"textbox","id":"sh/t47mpkba","slide":16,"text":"태양계의 특이성은 어디까지이며, 외계행성 표본이 이 결론을 어떻게 바꿀 수 있는가","textPreview":"태양계의 특이성은 어디까지이며, 외계행성 표본이 이 결론을 어떻게 바꿀 수 있는가","textChars":45,"textLines":1,"bbox":[156,488,880,58]}
+{"kind":"textbox","id":"sh/s3y5gfup","slide":16,"text":"참고 자료와 이미지 출처는 각 슬라이드의 발표자 노트에 수록","textPreview":"참고 자료와 이미지 출처는 각 슬라이드의 발표자 노트에 수록","textChars":33,"textLines":1,"bbox":[62,646,560,28]}
+{"kind":"notes","id":"nt/w4i3fx","slide":16,"text":"종합 참고: NASA Solar System Exploration, Solar System Facts, How Do Planets Form?, Kuiper Belt, Voyager Interstellar Mission.\n모든 슬라이드의 구체적 근거와 이미지 출처는 해당 슬라이드의 발표자 노트에 수록했다."}

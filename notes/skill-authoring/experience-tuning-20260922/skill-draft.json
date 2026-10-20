@@ -1,0 +1,24 @@
+{
+  "mode": "create",
+  "skill_name": "experience-tuning",
+  "target_path": "C:/Users/user/.codex/skills/experience-tuning",
+  "additional_target": "C:/Users/user/.claude/skills/experience-tuning",
+  "trigger_summary": "초기 개발이나 기존 기능에서 사용자가 체감 파라미터를 직접 조절·비교·복원할 수 있게 설계 또는 구현하는 요청",
+  "user_examples": [
+    "초기 개발부터 애니메이션 속도와 감도를 사용자가 조절하며 테스트하게 만들어줘.",
+    "클릭 도착 대기와 누름 시간을 한 화면에서 바꿔서 A/B 비교하고 복원하게 해줘."
+  ],
+  "non_goals": [
+    "모든 일반 개발·단위 테스트·단일 수치 설명을 포괄하지 않는다.",
+    "값 조절 실험을 요청하지 않은 원인 진단을 자동 구현으로 확대하지 않는다.",
+    "실제 입력·장치·유료 호출·배포의 추가 권한을 부여하지 않는다.",
+    "테스트 엔진 복제, 전역 훅·selector 변경, 전역 규칙 강제 부착은 하지 않는다."
+  ],
+  "duplicate_check": {
+    "patterns": ["C:/Users/user/.codex/skills/*experience*", "C:/Users/user/.claude/skills/*experience*", "C:/Users/user/.agents/skills/*experience*", "*parameter*", "*tuning*"],
+    "exact_hits": [],
+    "adjacent_hits": ["runtime-path-lab", "probe-matrix", "testing"],
+    "rationale": "기존 스킬은 실행 경로 비교·불확실한 방식 실험·테스트 유형 선택을 담당한다. 신규 스킬은 초기 기능에서 사용자 조절 설정과 안전한 런타임 적용·체감 평가를 함께 구현하는 계약을 담당한다."
+  },
+  "output_format": "요청 범위에 맞는 파라미터 계약, 구현 또는 읽기 전용 설계, 관측·비교·복원 검증과 미확인 상태"
+}

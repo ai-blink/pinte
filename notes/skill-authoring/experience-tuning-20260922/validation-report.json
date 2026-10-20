@@ -1,0 +1,33 @@
+{
+  "valid": true,
+  "checks": {
+    "quick_validate": "PASS: skill-maker 및 system skill-creator validator를 두 설치본에 실행해 모두 exit 0",
+    "workflow_completeness": "PASS: 필수 작성 아티팩트와 manifest 존재, skip 없음, 단계는 skill-chain 소유",
+    "frontmatter_required": "PASS: name/description만 사용하며 이름과 디렉터리가 일치",
+    "transition_owner_external": "PASS: 작성 단계는 skill-chain, 생성된 스킬은 호출 환경의 워크플로를 사용",
+    "portable_references": "PASS: 모든 참조가 패키지 내부 상대 경로이며 파일 존재",
+    "dual_host_parity": "PASS: 두 SKILL.md의 SHA256 동일, 두 표준과 원 문서의 SHA256 동일",
+    "encoding_and_size": "PASS: UTF-8, SKILL.md 6415 bytes/71 lines, standard.md 8086 bytes",
+    "codex_ui_metadata": "PASS: short_description 37자, default_prompt에 $experience-tuning 포함",
+    "scope_boundary_review": "PASS: 적용 5개/비적용 5개 요청 정적 검토, 읽기 전용·외부 효과 권한 경계 명시"
+  },
+  "failures": [],
+  "warnings": [
+    "실행 중인 Claude/Codex 세션의 스킬 재발견과 자동 선택은 실제 관측하지 않았다.",
+    "모델 기반 forward execution은 수행하지 않았다. 정적 호출 경계 검토를 런타임 성공률로 해석하지 않는다.",
+    "두 독립 설치본의 향후 수정 때 SKILL.md 및 표준의 동일성을 다시 확인해야 한다."
+  ],
+  "selector_update_needed": false,
+  "selector_update": {
+    "needed": false,
+    "status": "not_needed",
+    "reason": "사용자 스킬 폴더와 표준 메타데이터로 설치했으며 전역 selector나 훅을 변경할 필요가 없다.",
+    "target": null
+  },
+  "gate": "SKILL_FINALIZED",
+  "hashes": {
+    "SKILL.md": "A0864027C7911CBDACD90B23A86427E1F160A79FE98BF8B7C00EA66ECF22C8D1",
+    "references/standard.md": "A5F4B77A921BC1EC40C250FDD2E19122F2A3A7F55685CA263424D716F1A3CD58"
+  },
+  "runtime_auto_trigger": "NOT_RUN"
+}
