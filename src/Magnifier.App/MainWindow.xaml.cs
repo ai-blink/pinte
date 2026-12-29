@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Interop;
+using System.Windows.Media;
 using System.Windows.Threading;
 using Magnifier.App.Localization;
 using Magnifier.Core;
@@ -121,8 +122,13 @@ public partial class MainWindow : Window
             if (_settings.RememberLayout && savedLayout is { } layout && _windows.IsRegionVisible(layout.Lens))
                 _windows.PlaceWindow(_lens.WindowHandle, layout.Lens);
             else
-                _windows.PlaceWindow(_lens.WindowHandle, new ScreenRegion(work.X + work.Width / 3,
-                    work.Y + work.Height / 3, Math.Min(800, work.Width * 2 / 3), Math.Min(640, work.Height - 60)));
+            {
+                var dpi = VisualTreeHelper.GetDpi(_lens);
+                var preferred = new ScreenRegion(work.X + work.Width / 3, work.Y + work.Height / 3,
+                    Math.Min(800, work.Width * 2 / 3), Math.Min(640, work.Height - 60));
+                _windows.PlaceWindow(_lens.WindowHandle, LensPlacement.Opening(work, selectedRegion, preferred,
+                    (int)Math.Ceiling(_lens.MinWidth * dpi.DpiScaleX), (int)Math.Ceiling(_lens.MinHeight * dpi.DpiScaleY)));
+            }
             _lens.SetZoom(_settings.RememberLayout ? savedLayout?.Zoom ?? _settings.DefaultZoom : _settings.DefaultZoom);
             // The confirmed source stays exactly where the user placed it.
             await ChangeSourceAsync(selectedRegion);
