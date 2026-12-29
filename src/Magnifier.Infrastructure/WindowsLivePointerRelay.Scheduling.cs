@@ -63,6 +63,7 @@ public sealed partial class WindowsLivePointerRelay
         // commands (especially Stop and Up) before a queued sequence continuation.
         var healthWake = message.Id == 0x113 && message.WParam == healthTimer;
         _commands.ProcessMessage(healthWake, CheckSession);
+        if (healthWake) RemoveUnneededHooks();
         // A zero-wait Up can finish the sequence inside a queued command while
         // HasPendingLeftRelease is still true. Finalize once after that flag drains;
         // do not poll/spin if a physical button is still held.

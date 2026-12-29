@@ -71,7 +71,7 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
             // A recovery budget exhaustion means the existing message thread was unable to
             // receive callbacks after successful handle reinstalls. A new lens request must not
             // put another handle onto that known-bad thread; wait for the successor instead.
-            if (!_state.IsRequested && _hookRecoveryExhausted)
+            if (_hookRecoveryExhausted)
             {
                 _startWhenWorkerReady = true;
                 replacementReady = RequestHookWorkerReplacement(0, ReadAllButtons());
@@ -184,47 +184,39 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
     {
         _threadId = GetCurrentThreadId();
         PeekMessage(out _, 0, 0, 0, 0);
-        if (!InstallHook(out var hookError))
+        // At app start there is no lens yet: the hooks are installed by the first session instead.
+        var hooksReady = true;
+        if (_startWhenWorkerReady || NeedsHooks(_state.IsRequested, RelayOwnsInput))
         {
-            StopInternal($"마우스 입력 훅 설치 실패 · 조작 중지 (Win32 {hookError})", failed: true);
-            ready.TrySetException(new Win32Exception(hookError, "마우스 중계 설치 실패"));
-            return;
-        }
-        if (!InstallKeyboardHook(out var keyboardError))
-        {
-            UnhookWindowsHookEx(_hook);
-            _hook = 0;
-            StopInternal($"Esc 입력 훅 설치 실패 · 조작 중지 (Win32 {keyboardError})", failed: true);
-            ready.TrySetException(new Win32Exception(keyboardError, "Esc 입력 훅 설치 실패"));
-            return;
+            hooksReady = TryInstallHooks(out var failure);
+            if (!hooksReady)
+            {
+                // Keep this thread and the request; the slow retry replaces the thread later.
+                _hookRecoveryExhausted = true;
+                _hookRecovery.BeginSlowRetry(Environment.TickCount64);
+                StopInternal($"{failure} · 30초마다 다시 연결합니다", resume: true, failed: true);
+            }
         }
         var timer = SetTimer(0, 0, 50, 0);
         if (timer == 0)
         {
-            if (_keyboardHook != 0) UnhookWindowsHookEx(_keyboardHook);
-            UnhookWindowsHookEx(_hook);
-            _keyboardHook = 0;
-            _hook = 0;
             var error = Marshal.GetLastWin32Error();
+            RemoveHooks();
             StopInternal($"입력 상태 타이머 설치 실패 · 조작 중지 (Win32 {error})", failed: true);
             ready.TrySetException(new Win32Exception(error, "입력 해제 타이머 설치 실패"));
             return;
         }
-        _hookLiveness.NoteReinstalled(Environment.TickCount64);
-        _hookLossRecovery.Reset();
-        SynchronizeObservedButtons(ReadAllButtons());
         if (_startWhenWorkerReady)
         {
             _startWhenWorkerReady = false;
-            _hookRecoveryExhausted = false;
-            _hookRecovery.Reset();
+            if (hooksReady) { _hookRecoveryExhausted = false; _hookRecovery.Reset(); }
             _state.RequestStart();
             TryResumeInput();
             RecordRelayPath(_state.IsEnabled ? "session-armed" : "session-waiting",
                 _state.IsEnabled ? "새 입력 훅 스레드에서 입력 세션 준비됨" : "새 입력 훅 스레드가 버튼 해제를 기다림");
         }
         ready.TrySetResult();
-        if (_state.IsRequested) Publish("입력 훅 스레드 준비됨 · 조작 자동 재개");
+        if (_state.IsRequested && hooksReady) Publish("입력 훅 스레드 준비됨 · 조작 자동 재개");
         try
         {
             while (GetMessage(out var msg, 0, 0, 0) > 0)
@@ -236,10 +228,7 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
         {
             CancelSequenceWake();
             KillTimer(0, timer);
-            if (_keyboardHook != 0) UnhookWindowsHookEx(_keyboardHook);
-            UnhookWindowsHookEx(_hook);
-            _keyboardHook = 0;
-            _hook = 0;
+            RemoveHooks();
             TaskCompletionSource? replacement = null;
             lock (_workerGate)
             {
@@ -377,7 +366,8 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
 
     private void TryResumeInput()
     {
-        if (_viewport is null || !FrameIsFresh() || _draining || _intercepting || _suspended) return;
+        // Never report "input on" while no working hook could deliver a click.
+        if (_hook == 0 || _hookRecoveryExhausted || _viewport is null || !FrameIsFresh() || _draining || _intercepting || _suspended) return;
         // Hook-observed release must drain first. Sampling cannot skip a queued physical Up.
         var held = _hookButtons != 0 || _leftHeld || OtherHeld
             || (GetAsyncKeyState(1) & 0x8000) != 0 || ReadOtherButtons() != 0;

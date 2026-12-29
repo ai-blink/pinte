@@ -22,7 +22,7 @@ public sealed partial class WindowsLivePointerRelay
         int? RecoveryAttempts = null, int? RecoveryMaximumAttempts = null, string? RecoveryAction = null,
         string? RelayStage = null, long? RelayAttempt = null, bool? CommandPosted = null,
         uint? PointerMessage = null, int? PointerX = null, int? PointerY = null,
-        DeliveryTrace? Delivery = null);
+        DeliveryTrace? Delivery = null, ForegroundPrivilege? Foreground = null);
 
     internal sealed record DeliveryTrace(bool CursorReadSucceeded, int CursorX, int CursorY,
         long WindowAtPoint, long RootAtPoint, uint ProcessAtPoint, long RootStyle, long Foreground);
@@ -67,14 +67,16 @@ public sealed partial class WindowsLivePointerRelay
         Append(Snapshot("hook-loss", reason, wasPressed: _state.IsPressed, staleFrame: false) with
         {
             OsButtons = osButtons, RecoveryAttempts = _hookRecovery.Attempts,
-            RecoveryMaximumAttempts = _hookRecovery.MaximumAttempts, RecoveryAction = action
+            RecoveryMaximumAttempts = _hookRecovery.MaximumAttempts, RecoveryAction = action,
+            Foreground = ForegroundPrivilege.Read()
         });
 
     private void RecordRecoveryExhausted(int osButtons) =>
         Append(Snapshot("hook-recovery-exhausted", "입력 훅 자동 복구 예산 소진", wasPressed: _state.IsPressed, staleFrame: false) with
         {
             OsButtons = osButtons, RecoveryAttempts = _hookRecovery.Attempts,
-            RecoveryMaximumAttempts = _hookRecovery.MaximumAttempts, RecoveryAction = "stop"
+            RecoveryMaximumAttempts = _hookRecovery.MaximumAttempts, RecoveryAction = "slow-retry",
+            Foreground = ForegroundPrivilege.Read()
         });
 
     private long NextRelayAttempt() => Interlocked.Increment(ref _relayAttemptSequence);
