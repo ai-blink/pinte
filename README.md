@@ -37,7 +37,7 @@ The release archive is self-contained for 64-bit Windows 10 or Windows 11; it do
 
 ## Safety and compatibility
 
-- Screen-capture hiding is off by default and can be changed in Settings. Turn it on to exclude Pinte helper windows and prevent the repeating “mirror inside a mirror” feedback loop in screen-recording or sharing tools.
+- Screen-capture hiding is off by default and can be changed in Settings. While it is off, the part of the source that the lens itself covers is shown as a blank note instead of a “mirror inside a mirror”. Turn it on to see through the lens there; Pinte windows then no longer appear in screen recordings or sharing.
 - Input relay is paused before source editing, lens resizing, a capture failure, returning, or closing. A temporary capture failure is retried automatically; relay resumes only after a fresh frame arrives, unless you explicitly return or close the lens.
 - Secure desktop surfaces, protected content, elevated applications, remote sessions, and individual application input policies can prevent capture or input relay. Test your intended target before depending on Pinte for an important operation.
 - Pinte is a local live magnifier. It does not upload or save screen captures.
