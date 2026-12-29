@@ -1,4 +1,5 @@
 using System.Windows.Threading;
+using Magnifier.App.Localization;
 using Magnifier.Core;
 
 namespace Magnifier.App.Tests;
@@ -126,9 +127,12 @@ internal sealed class HiddenWindows : IDisposable
     public SelectionOverlayWindow Editor { get; }
     public SelectionPreviewWindow Lens { get; }
 
-    public HiddenWindows()
+    // MainWindow applies its settings language, so pin it here instead of following the test
+    // process culture (DOTNET_CLI_UI_LANGUAGE or the Windows display language).
+    public HiddenWindows(AppLanguage language = AppLanguage.Ko)
     {
-        Main = new MainWindow(Capture, Windows, Pointer, Relay, MagnifierSettings.Default, new ManualClock());
+        Main = new MainWindow(Capture, Windows, Pointer, Relay,
+            MagnifierSettings.Default with { Language = language }, new ManualClock());
         Lens = new SelectionPreviewWindow(Relay, Capture, Windows, Pointer);
         Editor = new SelectionOverlayWindow(Capture, Windows);
         PrivateAccess.Set(Main, "_lens", Lens);

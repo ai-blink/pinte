@@ -1,5 +1,7 @@
+using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
+using Magnifier.App.Localization;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Magnifier.App.Tests;
@@ -113,10 +115,13 @@ public sealed class SettingsWindowTests
     [TestMethod]
     public Task AboutPage_ShowsTheReleaseInformationalVersion() => StaTest.Run(() =>
     {
+        Loc.Instance.SetLanguage(AppLanguage.Ko);
+        var released = typeof(SettingsWindow).Assembly
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion.Split('+')[0];
         var window = new SettingsWindow(MagnifierSettings.Default, new NoDesktopCapture());
         try
         {
-            Assert.AreEqual("버전 0.1.1", Control<TextBlock>(window, "VersionText").Text);
+            Assert.AreEqual($"버전 {released}", Control<TextBlock>(window, "VersionText").Text);
         }
         finally { window.Close(); }
         return Task.CompletedTask;

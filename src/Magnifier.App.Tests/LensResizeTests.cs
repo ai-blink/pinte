@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using Magnifier.App.Localization;
 using Magnifier.Core;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -49,23 +50,26 @@ public sealed class LensResizeTests
         return Task.CompletedTask;
     });
 
-    [TestMethod]
-    public Task NormalToolbar_FitsOneLineAtTypicalLensWidth() => StaTest.Run(() =>
+    [DataTestMethod]
+    [DataRow(AppLanguage.Ko, 880d)]
+    // English labels are longer: below this lens width the app already switches to the short labels.
+    [DataRow(AppLanguage.En, 940d)]
+    public Task NormalToolbar_FitsOneLineAtTypicalLensWidth(AppLanguage language, double lensWidth) => StaTest.Run(() =>
     {
-        using var host = new HiddenWindows();
+        using var host = new HiddenWindows(language);
         var lens = host.Lens;
         lens.SetDisplayMode(LensDisplayMode.Normal);
         var toolbar = (WrapPanel)lens.FindName("NormalToolbar");
 
-        // 렌즈 880 DIP(160% 화면의 1409 px)에서 테두리·툴바 여백 42 DIP를 뺀 폭 안에 들어간다.
+        // 렌즈 폭(한국어 880 DIP = 160% 화면의 1409 px)에서 테두리·툴바 여백 42 DIP를 뺀 폭 안에 들어간다.
         var wide = MeasureOneLine(toolbar);
-        Assert.IsTrue(wide <= 838d, $"일반 툴바 긴 표기 한 줄 폭 {wide:0.0} DIP");
+        Assert.IsTrue(wide <= lensWidth - 42d, $"{language} 일반 툴바 긴 표기 한 줄 폭 {wide:0.0} DIP");
 
         // 최소 렌즈 폭 640 DIP에서는 짧은 표기로 바꿔 598 DIP 안에 들어간다.
         typeof(SelectionPreviewWindow).GetMethod("SetNormalToolbarNarrow",
-            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.Invoke(lens, [true]);
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.Invoke(lens, [true, false]);
         var narrow = MeasureOneLine(toolbar);
-        Assert.IsTrue(narrow <= lens.MinWidth - 42d, $"일반 툴바 짧은 표기 한 줄 폭 {narrow:0.0} DIP");
+        Assert.IsTrue(narrow <= lens.MinWidth - 42d, $"{language} 일반 툴바 짧은 표기 한 줄 폭 {narrow:0.0} DIP");
         Assert.AreEqual(Visibility.Collapsed, ((Slider)lens.FindName("FineZoomSlider")).Visibility);
         return Task.CompletedTask;
     });
