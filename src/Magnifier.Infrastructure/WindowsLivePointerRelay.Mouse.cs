@@ -132,7 +132,12 @@ public sealed partial class WindowsLivePointerRelay
             }
             var logicalPixel = new ScreenPoint((int)Math.Floor(_logical.X), (int)Math.Floor(_logical.Y));
             if (!view.Contains(logicalPixel))
-            { StopInternal("경계에서 버튼 해제 · 조작 자동 재개 대기", resume: true); return; }
+            {
+                // A click whose Up already arrived is finished; a held drag is released right here.
+                if (_sequence.KeepReleasedGesturesOnly()) { _leavingLens = true; AdvancePointerSequence(); return; }
+                StopInternal("경계에서 버튼 해제 · 조작 자동 재개 대기", resume: true);
+                return;
+            }
             var target = view.MapToSource(_logical);
             switch (kind)
             {

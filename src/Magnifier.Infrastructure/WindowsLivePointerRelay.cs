@@ -264,6 +264,7 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
     private void StopInternal(string reason, bool resume = false, bool failed = false)
     {
         _sequence.CancelPending();
+        _leavingLens = false;
         CancelSequenceWake();
         TryApplyPendingTiming();
         _hookLossRecovery.Reset();

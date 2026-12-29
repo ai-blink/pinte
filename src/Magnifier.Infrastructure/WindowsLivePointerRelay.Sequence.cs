@@ -5,6 +5,7 @@ namespace Magnifier.Infrastructure;
 public sealed partial class WindowsLivePointerRelay
 {
     private readonly TimedPointerSequence _sequence;
+    private bool _leavingLens;
 
     private bool CursorIsAt(ScreenPoint target) => GetCursorPos(out var cursor)
         && Math.Abs((long)cursor.X - target.X) <= 1 && Math.Abs((long)cursor.Y - target.Y) <= 1;
@@ -41,8 +42,12 @@ public sealed partial class WindowsLivePointerRelay
     {
         _sequence.Tick();
         TryApplyPendingTiming();
-        if (!_sequence.IsBusy && _relaying && !_state.IsPressed &&
-            _hookButtons == 0 && !_leftHeld && !OtherHeld && !_commands.HasPendingLeftRelease)
+        // Outside the lens a still-held button must not keep the real mouse captured once the
+        // released clicks are done. StopInternal then drains that button until its real Up, so
+        // wait for any button command the hook has seen but this thread has not processed yet.
+        if (!_sequence.IsBusy && _relaying && !_state.IsPressed && (
+            _leavingLens && _hookButtons != 0 == (_leftHeld || OtherHeld) ||
+            _hookButtons == 0 && !_leftHeld && !OtherHeld && !_commands.HasPendingLeftRelease))
         {
             // Hover can advance the logical pointer during the final inter-gesture gap.
             // Reconcile that movement before hiding the virtual pointer and returning control.

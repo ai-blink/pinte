@@ -255,6 +255,63 @@ public sealed class TimedPointerSequenceTests
         Assert.IsFalse(h.Sequence.IsBusy);
     }
 
+    [DataTestMethod]
+    [DataRow(50, DisplayName = "도착 대기 중")]
+    [DataRow(110, DisplayName = "최소 누름 유지 중")]
+    public void LeavingLensAfterUp_FinishesTheClickAndRestoresOutside(int leaveAt)
+    {
+        var h = new Harness();
+        h.Begin(new(10, 20)); h.End(new(10, 20));
+        if (leaveAt > 100) h.At(100);
+        h.Now = leaveAt;
+        h.ReturnPoint = new(1000, 1100);
+        h.LeaveLens();
+        h.At(100); h.At(135); h.At(695); h.At(745);
+        CollectionAssert.AreEqual(
+            new[] { "0:move:10,20", "100:down", "135:move:10,20", "135:up", "695:move:1000,1100" }, h.Calls);
+        Assert.IsFalse(h.State.IsPressed);
+        Assert.IsFalse(h.Sequence.IsBusy);
+    }
+
+    [TestMethod]
+    public void LeavingLensWhileHeld_ReleasesImmediatelyAndLeavesNothingPressed()
+    {
+        var h = new Harness();
+        h.Begin(new(10, 20)); h.At(100);
+        Assert.IsTrue(h.State.IsPressed);
+        h.Now = 200; h.LeaveLens(); h.At(10000);
+        Assert.AreEqual(1, h.Calls.Count(x => x.EndsWith(":down")));
+        Assert.AreEqual("200:up", h.Calls.Last());
+        Assert.IsFalse(h.State.IsPressed);
+        Assert.IsFalse(h.Sequence.IsBusy);
+    }
+
+    [TestMethod]
+    public void LeavingLensWhileHeldBeforePress_NeverPressesTheTarget()
+    {
+        var h = new Harness();
+        h.Begin(new(10, 20));
+        h.Now = 50; h.LeaveLens(); h.At(10000);
+        Assert.IsFalse(h.Calls.Any(x => x.EndsWith(":down")));
+        Assert.IsFalse(h.Sequence.IsBusy);
+    }
+
+    [TestMethod]
+    public void LeavingLensWithSecondPressHeld_FinishesFirstAndDropsOnlyTheHeldOne()
+    {
+        var h = new Harness();
+        h.Begin(new(10, 20)); h.End(new(10, 20));
+        h.Begin(new(30, 40)); h.Move(new(31, 41));
+        h.Now = 50; h.LeaveLens();
+        h.At(100); h.At(135); h.At(695); h.At(745); h.At(10000);
+        h.End(new(32, 42)); // The late physical Up must not revive the dropped press.
+        Assert.AreEqual(1, h.Calls.Count(x => x.EndsWith(":down")));
+        Assert.AreEqual(1, h.Calls.Count(x => x.EndsWith(":up")));
+        Assert.IsFalse(h.Calls.Any(x => x.Contains("move:30,40") || x.Contains("move:31,41")));
+        Assert.IsFalse(h.State.IsPressed);
+        Assert.IsFalse(h.Sequence.IsBusy);
+    }
+
     internal sealed class Harness : IPointerInput
     {
         public long Now;
@@ -284,6 +341,8 @@ public sealed class TimedPointerSequenceTests
         public void End(ScreenPoint point)
         { State.ObservePhysicalButton(false); Sequence.End(point); Sequence.Tick(); }
         public void Stop() { Sequence.CancelPending(); State.Stop(); }
+        // Same rule as the relay: stop at once unless every remaining gesture already has its Up.
+        public void LeaveLens() { if (!Sequence.KeepReleasedGesturesOnly()) Stop(); else Sequence.Tick(); }
         public void MoveTo(ScreenPoint point)
         {
             Calls.Add($"{Now}:move:{point.X},{point.Y}");

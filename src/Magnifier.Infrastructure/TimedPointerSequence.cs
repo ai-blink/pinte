@@ -95,6 +95,23 @@ internal sealed class TimedPointerSequence
         _collecting = null;
     }
 
+    // The logical pointer left the lens. A gesture whose Up already arrived still runs to its
+    // own Up; a queued gesture that is still held never pressed the target, so it is dropped.
+    // false = the running gesture is still held (or nothing is left): the owner must stop now.
+    public bool KeepReleasedGesturesOnly()
+    {
+        if (_collecting is { } held)
+        {
+            if (ReferenceEquals(held, _current)) return false;
+            var released = _waiting.Where(gesture => !ReferenceEquals(gesture, held)).ToArray();
+            _waiting.Clear();
+            foreach (var gesture in released) _waiting.Enqueue(gesture);
+            _bufferedMoves -= held.Moves.Count;
+            _collecting = null;
+        }
+        return IsBusy;
+    }
+
     // Call before the owner's Pause/Stop, which retains responsibility for any failed Up.
     public void CancelPending()
     {
