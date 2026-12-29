@@ -26,6 +26,11 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
+        // Optional compatibility path for drivers that fail to paint layered WPF windows.
+        if (e.Args.Contains("--software-rendering"))
+            System.Windows.Media.RenderOptions.ProcessRenderMode =
+                System.Windows.Interop.RenderMode.SoftwareOnly;
+
         if (e.Args.Contains("--diagnose-input-transform"))
         {
             // MainWindow 생성 전 실행하여 기존 hook 중계와 진단을 겹치지 않는다.
