@@ -217,6 +217,7 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
         }
         ready.TrySetResult();
         if (_state.IsRequested && hooksReady) Publish("입력 훅 스레드 준비됨 · 조작 자동 재개", RelayMessage.HookThreadReady);
+        else if (_state.IsRequested) Publish(_notice); // The start above turned this failure into a retry.
         try
         {
             while (GetMessage(out var msg, 0, 0, 0) > 0)
