@@ -144,7 +144,7 @@ public partial class SelectionPreviewWindow
         }
         catch (Exception exception)
         {
-            PublishInputStatus(string.Format(Loc.Instance["Lens_Status_ResizeReleaseFailed_Format"], exception.Message));
+            PublishInputStatus(string.Format(Loc.Instance["Lens_Status_ResizeReleaseFailed_Format"], RelayText.Describe(exception)));
             ((Thumb)sender).CancelDrag();
         }
     }
@@ -161,10 +161,10 @@ public partial class SelectionPreviewWindow
         catch (Exception exception)
         {
             _resizeReady = false;
-            try { await StopAsync(string.Format(Loc.Instance["Lens_Reason_ResizeFailed_Format"], exception.Message)); }
+            try { await StopAsync(string.Format(Loc.Instance["Lens_Reason_ResizeFailed_Format"], RelayText.Describe(exception))); }
             catch { }
             ((Thumb)sender).CancelDrag();
-            PublishInputStatus(string.Format(Loc.Instance["Lens_Status_ResizeFailed_Format"], exception.Message));
+            PublishInputStatus(string.Format(Loc.Instance["Lens_Status_ResizeFailed_Format"], RelayText.Describe(exception)));
         }
     }
 
@@ -204,9 +204,9 @@ public partial class SelectionPreviewWindow
         }
         catch (Exception exception)
         {
-            try { await StopAsync(string.Format(Loc.Instance["Lens_Reason_ResizeFinishFailed_Format"], exception.Message)); }
+            try { await StopAsync(string.Format(Loc.Instance["Lens_Reason_ResizeFinishFailed_Format"], RelayText.Describe(exception))); }
             catch { }
-            PublishInputStatus(string.Format(Loc.Instance["Lens_Status_ResizeFinishFailed_Format"], exception.Message));
+            PublishInputStatus(string.Format(Loc.Instance["Lens_Status_ResizeFinishFailed_Format"], RelayText.Describe(exception)));
         }
         finally { _finishingResize = false; UpdateControls(); }
     }

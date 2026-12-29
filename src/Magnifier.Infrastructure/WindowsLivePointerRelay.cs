@@ -37,7 +37,6 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
     private bool _hookRecoveryExhausted;
     private bool _startWhenWorkerReady;
     private TaskCompletionSource? _replacementReady;
-    private string _message = "보기 · 실제 입력 꺼짐";
 
     public WindowsLivePointerRelay()
     {
@@ -55,7 +54,7 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
     public Task ConfigureAsync(LensViewport viewport, params nint[] overlayWindows) => Dispatch(() =>
     {
         if (_viewport == viewport && _windows.SequenceEqual(overlayWindows)) return;
-        StopInternal("배치 변경 · 조작 자동 재개 대기", resume: true);
+        StopInternal("배치 변경 · 조작 자동 재개 대기", RelayMessage.LayoutChanging, resume: true);
         EnsureReleased();
         _frames.RequireNextFrame();
         _viewport = viewport;
@@ -75,7 +74,7 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
             {
                 _startWhenWorkerReady = true;
                 replacementReady = RequestHookWorkerReplacement(0, ReadAllButtons());
-                Publish("입력 훅 새 스레드 준비 대기 · 완료 뒤 조작을 자동 시작합니다");
+                Publish("입력 훅 새 스레드 준비 대기 · 완료 뒤 조작을 자동 시작합니다", RelayMessage.HookThreadPreparing);
                 return;
             }
             if (!_state.IsRequested && !PrepareNewInputSession())
@@ -88,7 +87,7 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
             armed = _state.IsEnabled;
             RecordRelayPath(armed ? "session-armed" : "session-waiting",
                 armed ? "입력 세션 준비됨" : "입력 세션이 버튼 해제 또는 최신 화면을 기다림");
-            Publish(armed ? "조작 켜짐 · 렌즈 안으로 이동하세요" : "버튼 해제와 최신 화면을 기다린 뒤 자동 재개합니다");
+            PublishReadiness();
         });
         if (replacementReady is not null)
         {
@@ -120,11 +119,12 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
         // it was visible; the App invalidates its matching capture revision too.
         _frames.RequireNextFrame();
         TryResumeInput();
-        Publish(_state.IsEnabled ? "조작 켜짐 · 렌즈 안으로 이동하세요" : "버튼 해제와 최신 화면을 기다린 뒤 조작을 재개합니다");
+        PublishReadiness();
     });
     private void EnsureReleased()
     {
-        if (_state.IsPressed) throw new InvalidOperationException("Windows가 버튼 해제를 수락하지 않았습니다. 중지를 다시 눌러 해제를 재시도하세요.");
+        if (_state.IsPressed) throw new InvalidOperationException("Windows가 버튼 해제를 수락하지 않았습니다. 중지를 다시 눌러 해제를 재시도하세요.")
+            .Tagged(RelayMessage.FaultReleaseRefused);
     }
     public void RefreshFrame() => _frames.RecordFrame(Environment.TickCount64);
     private bool FrameIsFresh() => _frames.IsFresh(Environment.TickCount64, 750);
@@ -156,7 +156,7 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
             if (!replacementPending)
             {
                 Interlocked.Exchange(ref accepted, 0);
-                throw new InvalidOperationException("입력 스레드에 요청을 전달하지 못했습니다.");
+                throw new InvalidOperationException("입력 스레드에 요청을 전달하지 못했습니다.").Tagged(RelayMessage.FaultThreadUnavailable);
             }
         }
         await done.Task.ConfigureAwait(false);
@@ -188,13 +188,13 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
         var hooksReady = true;
         if (_startWhenWorkerReady || NeedsHooks(_state.IsRequested, RelayOwnsInput))
         {
-            hooksReady = TryInstallHooks(out var failure);
+            hooksReady = TryInstallHooks(out var failure, out var hookError);
             if (!hooksReady)
             {
                 // Keep this thread and the request; the slow retry replaces the thread later.
                 _hookRecoveryExhausted = true;
                 _hookRecovery.BeginSlowRetry(Environment.TickCount64);
-                StopInternal($"{failure} · 30초마다 다시 연결합니다", resume: true, failed: true);
+                StopInternal(new Notice($"{failure} · 30초마다 다시 연결합니다", RelayMessage.HookRetrying, ErrorCode: hookError), resume: true, failed: true);
             }
         }
         var timer = SetTimer(0, 0, 50, 0);
@@ -202,7 +202,7 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
         {
             var error = Marshal.GetLastWin32Error();
             RemoveHooks();
-            StopInternal($"입력 상태 타이머 설치 실패 · 조작 중지 (Win32 {error})", failed: true);
+            StopInternal(new Notice($"입력 상태 타이머 설치 실패 · 조작 중지 (Win32 {error})", RelayMessage.TimerInstallFailed, ErrorCode: error), failed: true);
             ready.TrySetException(new Win32Exception(error, "입력 해제 타이머 설치 실패"));
             return;
         }
@@ -216,7 +216,7 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
                 _state.IsEnabled ? "새 입력 훅 스레드에서 입력 세션 준비됨" : "새 입력 훅 스레드가 버튼 해제를 기다림");
         }
         ready.TrySetResult();
-        if (_state.IsRequested && hooksReady) Publish("입력 훅 스레드 준비됨 · 조작 자동 재개");
+        if (_state.IsRequested && hooksReady) Publish("입력 훅 스레드 준비됨 · 조작 자동 재개", RelayMessage.HookThreadReady);
         try
         {
             while (GetMessage(out var msg, 0, 0, 0) > 0)
@@ -246,13 +246,17 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
             }
             else
             {
-                try { StopInternal("입력 중계 종료"); } catch { }
+                try { StopInternal("입력 중계 종료", RelayMessage.RelayClosed); } catch { }
             }
         }
     }
 
-    private void StopInternal(string reason, bool resume = false, bool failed = false)
+    private void StopInternal(string reason, RelayMessage code = RelayMessage.None, bool resume = false, bool failed = false) =>
+        StopInternal(new Notice(reason, code), resume, failed);
+
+    private void StopInternal(Notice notice, bool resume = false, bool failed = false)
     {
+        var reason = notice.Text;
         _sequence.CancelPending();
         _leavingLens = false;
         CancelSequenceWake();
@@ -260,7 +264,7 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
         _hookLossRecovery.Reset();
         var wasRequested = _state.IsRequested;
         var wasPressed = _state.IsPressed;
-        var staleFrame = reason == "화면 갱신 대기 · 조작 자동 재개 대기";
+        var staleFrame = notice.Code == RelayMessage.FrameWaiting;
         var restore = _relaying;
         var ownsPress = restore || _intercepting || _draining || _state.IsPressed;
         _draining |= ownsPress && (_leftHeld || OtherHeld);
@@ -270,7 +274,7 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
             if (resume) _state.Pause(ownsPhysicalPress: ownsPress);
             else _state.Stop(ownsPhysicalPress: ownsPress);
         }
-        catch (Exception ex) { reason += $" · 해제 재시도 필요: {ex.Message}"; }
+        catch (Exception ex) { reason += $" · 해제 재시도 필요: {ex.Message}"; notice = notice with { ReleaseRetryNeeded = true }; }
         finally
         {
             _relaying = false;
@@ -287,7 +291,7 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
             if (((wasRequested || failed) && !_state.IsRequested) || (staleFrame && wasRequested))
                 RecordStop(reason, wasPressed, staleFrame);
             _captureMonitor.Reset();
-            Publish(reason);
+            Publish(notice);
         }
     }
 
@@ -300,26 +304,26 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
             if (_physicalEscapeRequested)
             {
                 _physicalEscapeRequested = false;
-                if (_state.IsRequested) { StopInternal("Esc · 보기로 전환"); return; }
+                if (_state.IsRequested) { StopInternal("Esc · 보기로 전환", RelayMessage.EscapePressed); return; }
             }
             if (monitor) CheckHookLiveness();
-            if (_inputPostFailed) { _inputPostFailed = false; StopInternal("입력 큐 전달 실패 · 조작 중지"); return; }
+            if (_inputPostFailed) { _inputPostFailed = false; StopInternal("입력 큐 전달 실패 · 조작 중지", RelayMessage.QueuePostFailed); return; }
             if (_state.IsPressed && !_state.IsEnabled)
             {
                 var wasRequested = _state.IsRequested;
                 _state.Stop();
                 if (wasRequested) RecordStop("입력 상태 불일치 · 조작 중지", wasPressed: true);
-                Publish(_message);
+                Publish(_notice);
             }
             if (!InputDesktopIsReady() || !_state.IsRequested || _suspended) return;
             if (!_state.IsEnabled) { TryResumeInput(); return; }
-            if (!FrameIsFresh()) { StopInternal("화면 갱신 대기 · 조작 자동 재개 대기", resume: true); return; }
+            if (!FrameIsFresh()) { StopInternal("화면 갱신 대기 · 조작 자동 재개 대기", RelayMessage.FrameWaiting, resume: true); return; }
             AdvancePointerSequence();
             if (monitor && _state.IsPressed && _captureMonitor.LostCapture(ReadTargetCapture,
                 () => _commands.HasPendingLeftRelease || _sequence.HasPendingRelease))
-                StopInternal("원본 대상 capture 손실 또는 조회 실패 · 조작 중지");
+                StopInternal("원본 대상 capture 손실 또는 조회 실패 · 조작 중지", RelayMessage.CaptureLost);
         }
-        catch (Exception ex) { try { StopInternal($"입력 상태 확인 실패: {ex.Message}", failed: true); } catch { } }
+        catch (Exception ex) { try { StopInternal(Failure("입력 상태 확인 실패", RelayMessage.StateCheckFailed, ex), failed: true); } catch { } }
     }
 
     // Runs even when nothing is requested, as long as an earlier press may still be swallowed.
@@ -332,7 +336,7 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
         switch (_desktop.Observe(desktop != 0))
         {
             case InputDesktopTracker.Change.Lost when _state.IsRequested:
-                StopInternal("입력 화면 변경 · 화면이 돌아오면 자동 재개", resume: true);
+                StopInternal("입력 화면 변경 · 화면이 돌아오면 자동 재개", RelayMessage.DesktopChanged, resume: true);
                 break;
             case InputDesktopTracker.Change.Returned:
                 SynchronizeObservedButtons(ReadAllButtons());
@@ -374,7 +378,7 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
         if (_state.TryResume(held))
         {
             RecordRelayPath("session-rearmed", "입력 세션 자동 재개");
-            Publish("조작 켜짐 · 렌즈 안으로 이동하세요");
+            PublishReadiness();
         }
     }
 
@@ -385,11 +389,11 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
             foreach (var hwnd in _windows)
             {
                 var style = GetWindowLongPtr(hwnd, ExtendedStyle);
-                if (((long)style & LayeredStyle) == 0) throw new InvalidOperationException("입력 표면이 layered 창이 아닙니다.");
+                if (((long)style & LayeredStyle) == 0) throw new InvalidOperationException("입력 표면이 layered 창이 아닙니다.").Tagged(RelayMessage.FaultLensSurface);
                 _savedStyles.TryAdd(hwnd, style);
                 Marshal.SetLastPInvokeError(0);
                 if (SetWindowLongPtr(hwnd, ExtendedStyle, (nint)((long)style | TransparentStyle)) == 0 && Marshal.GetLastWin32Error() != 0)
-                    throw new Win32Exception(Marshal.GetLastWin32Error(), "창 입력 통과 설정 실패");
+                    throw new Win32Exception(Marshal.GetLastWin32Error(), "창 입력 통과 설정 실패").Tagged(RelayMessage.FaultLensSurface);
             }
         }
         else
@@ -397,13 +401,6 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
             foreach (var (hwnd, style) in _savedStyles) SetWindowLongPtr(hwnd, ExtendedStyle, style);
             _savedStyles.Clear();
         }
-    }
-
-    private void Publish(string message)
-    {
-        _message = message;
-        StatusChanged?.Invoke(new(_state.IsEnabled, _relaying, _state.IsPressed,
-            _state.IsWaitingForRelease || _draining, _logical, message, _state.IsRequested));
     }
 
     public async ValueTask DisposeAsync()

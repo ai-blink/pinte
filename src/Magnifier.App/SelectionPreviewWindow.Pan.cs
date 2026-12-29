@@ -18,7 +18,7 @@ public partial class SelectionPreviewWindow
     {
         if (!_editingAllowed || AuxiliaryTools.IsExpanded) return;
         try { await SetPanModeAsync(!_handToolEnabled); }
-        catch (Exception exception) { PublishInputStatus(string.Format(Loc.Instance["Lens_Status_PanModeChangeFailed_Format"], exception.Message)); }
+        catch (Exception exception) { PublishInputStatus(string.Format(Loc.Instance["Lens_Status_PanModeChangeFailed_Format"], RelayText.Describe(exception))); }
         e.Handled = true;
     }
 

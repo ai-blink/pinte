@@ -72,9 +72,9 @@ internal sealed class TimedPointerSequence
 
     public void Begin(ScreenPoint point, long attempt)
     {
-        if (_collecting is not null) throw new InvalidOperationException("이전 버튼의 해제를 기다립니다.");
+        if (_collecting is not null) throw new InvalidOperationException("이전 버튼의 해제를 기다립니다.").Tagged(RelayMessage.FaultPreviousButtonHeld);
         if (PendingGestures >= MaximumGestures)
-            throw new InvalidOperationException("입력 대기열이 가득 차 조작을 중지합니다.");
+            throw new InvalidOperationException("입력 대기열이 가득 차 조작을 중지합니다.").Tagged(RelayMessage.FaultQueueFull);
         _collecting = new(point, attempt);
         _waiting.Enqueue(_collecting);
     }
@@ -83,7 +83,7 @@ internal sealed class TimedPointerSequence
     {
         if (_collecting is null) return; // Hover only updates the logical lens cursor.
         if (_bufferedMoves >= MaximumBufferedMoves)
-            throw new InvalidOperationException("드래그 입력 대기열이 가득 차 조작을 중지합니다.");
+            throw new InvalidOperationException("드래그 입력 대기열이 가득 차 조작을 중지합니다.").Tagged(RelayMessage.FaultDragQueueFull);
         _collecting.Moves.Enqueue(point);
         _bufferedMoves++;
     }
@@ -145,7 +145,7 @@ internal sealed class TimedPointerSequence
                 case Stage.Idle:
                     if (!_waiting.TryDequeue(out _current)) return;
                     if (!_state.PrepareBegin(_current.Start))
-                        throw new InvalidOperationException("원본 위치 준비가 취소되었습니다.");
+                        throw new InvalidOperationException("원본 위치 준비가 취소되었습니다.").Tagged(RelayMessage.FaultPrepareCancelled);
                     _dueAt = _clock() + Timing.ArrivalMs;
                     Phase = Stage.Arriving;
                     _trace(Trace.Prepared, _current.Start, _current.Attempt);
@@ -154,9 +154,11 @@ internal sealed class TimedPointerSequence
                     if (_clock() < _dueAt) return;
                     // Never re-move and erase the arrival interval, or press after drift.
                     if (!_cursorAt(_current!.Start))
-                        throw new InvalidOperationException("도착 대기 중 실제 커서 위치가 변경되어 입력을 중지합니다.");
+                        throw new InvalidOperationException("도착 대기 중 실제 커서 위치가 변경되어 입력을 중지합니다.")
+                            .Tagged(RelayMessage.FaultCursorMoved);
                     _trace(Trace.BeforePress, _current.Start, _current.Attempt);
-                    if (!_state.BeginPrepared()) throw new InvalidOperationException("대상 누름이 취소되었습니다.");
+                    if (!_state.BeginPrepared()) throw new InvalidOperationException("대상 누름이 취소되었습니다.")
+                        .Tagged(RelayMessage.FaultPressCancelled);
                     _dueAt = _clock() + Timing.MinimumHoldMs;
                     Phase = Stage.Pressed;
                     _trace(Trace.Pressed, _current.Start, _current.Attempt);

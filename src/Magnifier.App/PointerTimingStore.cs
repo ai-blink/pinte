@@ -1,5 +1,6 @@
 using System.IO;
 using System.Text.Json;
+using Magnifier.App.Localization;
 using Magnifier.Core;
 
 namespace Magnifier.App;
@@ -39,7 +40,7 @@ internal static class PointerTimingStore
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            return (PointerTimingProfile.Default, $"타이밍 프로필 읽기 실패 · 기준값 사용: {exception.Message}");
+            return (PointerTimingProfile.Default, string.Format(Loc.Instance["Timing_Error_ReadFailed_Format"], exception.Message));
         }
     }
 
@@ -48,15 +49,15 @@ internal static class PointerTimingStore
         try
         {
             var profile = JsonSerializer.Deserialize<PointerTimingProfile>(json);
-            if (profile is null) return (PointerTimingProfile.Default, "타이밍 프로필이 비어 있음 · 기준값 사용");
+            if (profile is null) return (PointerTimingProfile.Default, Loc.Instance["Timing_Error_Empty"]);
             if (profile.SchemaVersion != PointerTimingProfile.CurrentSchemaVersion)
-                return (PointerTimingProfile.Default, $"지원하지 않는 타이밍 프로필 버전 {profile.SchemaVersion} · 기준값 사용");
+                return (PointerTimingProfile.Default, string.Format(Loc.Instance["Timing_Error_Version_Format"], profile.SchemaVersion));
             return profile.IsValid() ? (profile, null)
-                : (PointerTimingProfile.Default, "타이밍 프로필 값이 허용 범위를 벗어남 · 기준값 사용");
+                : (PointerTimingProfile.Default, Loc.Instance["Timing_Error_Range"]);
         }
         catch (JsonException)
         {
-            return (PointerTimingProfile.Default, "타이밍 프로필 손상 · 기준값 사용");
+            return (PointerTimingProfile.Default, Loc.Instance["Timing_Error_Damaged"]);
         }
     }
 

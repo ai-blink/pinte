@@ -93,10 +93,10 @@ public sealed class WindowsPointerInput : IPointerInput
         if (errorCode == 0)
         {
             return new InvalidOperationException(
-                "Windows가 입력을 수락하지 않았습니다. 권한 차이 등은 가능한 원인이며 대상 반응은 확인되지 않았습니다.");
+                "Windows가 입력을 수락하지 않았습니다. 권한 차이 등은 가능한 원인이며 대상 반응은 확인되지 않았습니다.").Tagged(RelayMessage.FaultInputRefused);
         }
 
-        return new Win32Exception(errorCode, "Windows 입력 전달에 실패했습니다.");
+        return new Win32Exception(errorCode, "Windows 입력 전달에 실패했습니다.").Tagged(RelayMessage.FaultInputRefused);
     }
 
     [DllImport("user32.dll", SetLastError = true)]

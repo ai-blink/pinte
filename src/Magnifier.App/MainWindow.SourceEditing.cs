@@ -1,4 +1,5 @@
 using System.Windows.Threading;
+using Magnifier.App.Localization;
 
 namespace Magnifier.App;
 
@@ -26,10 +27,10 @@ public partial class MainWindow
         if (!_indicatorLifetime.IsVisible) return;
         if (_indicator?.ShowRegion(source) != true)
         {
-            var reason = _indicator?.FailureReason ?? "표시창을 준비하지 못했습니다.";
+            var reason = _indicator?.FailureReason ?? Loc.Instance["MainWindow_Error_IndicatorUnavailable"];
             HideSourceIndicator();
-            _lens.ShowSourceIndicatorFailure($"원본 윤곽선을 숨겼습니다: {reason}");
-            SelectionStatusText.Text = $"원본 윤곽선 표시 실패: {reason}";
+            _lens.ShowSourceIndicatorFailure(string.Format(Loc.Instance["MainWindow_Status_IndicatorHidden_Format"], reason));
+            SelectionStatusText.Text = string.Format(Loc.Instance["MainWindow_Status_IndicatorFailed_Format"], reason);
             return;
         }
         _lens.ShowSourceIndicatorFailure(null);
@@ -57,7 +58,7 @@ public partial class MainWindow
         {
             _lens.SetSourceEditing(true);
             // 손 도구 해제가 내부 보류를 풀더라도 외부 편집 보류는 유지한다.
-            await _lens.SetInputSuspendedAsync(true, "원본 영역 편집 · 실제 입력 해제");
+            await _lens.SetInputSuspendedAsync(true, Loc.Instance["MainWindow_Reason_SourceEditOpen"]);
             await _lens.EndPanModeAsync();
             if (version != _sessionVersion || _returning || _shuttingDown) return;
             _frame.SetEditingEnabled(true);
@@ -69,7 +70,7 @@ public partial class MainWindow
         catch (Exception exception)
         {
             if (version != _sessionVersion) return;
-            await StopAfterEditingFailureAsync($"영역 편집 시작 실패: {exception.Message}");
+            await StopAfterEditingFailureAsync(string.Format(Loc.Instance["MainWindow_Reason_SourceEditOpenFailed_Format"], RelayText.Describe(exception)));
         }
     }
 
@@ -93,7 +94,7 @@ public partial class MainWindow
             _lens.SetSourceEditing(false);
             ApplySourceIndicatorPolicy();
             _captureVersion++;
-            await _lens.SetInputSuspendedAsync(_modalOpen, "영역 편집 완료 · 버튼 해제와 새 화면 뒤 자동 재개");
+            await _lens.SetInputSuspendedAsync(_modalOpen, Loc.Instance["MainWindow_Reason_SourceEditDone"]);
             if (version != _sessionVersion || _returning || _shuttingDown) return;
             if (_captureFinished is { } pending) await pending.Task;
             if (version != _sessionVersion || _returning || _shuttingDown) return;
@@ -104,7 +105,7 @@ public partial class MainWindow
         catch (Exception exception)
         {
             if (version != _sessionVersion) return;
-            await StopAfterEditingFailureAsync($"영역 편집 완료 실패: {exception.Message}");
+            await StopAfterEditingFailureAsync(string.Format(Loc.Instance["MainWindow_Reason_SourceEditDoneFailed_Format"], RelayText.Describe(exception)));
         }
         finally
         {
@@ -117,7 +118,7 @@ public partial class MainWindow
     {
         HideSourceIndicator();
         try { if (_lens is not null) await _lens.StopAsync(reason); }
-        catch (Exception exception) { reason += $" · 입력 해제 재시도 필요: {exception.Message}"; }
+        catch (Exception exception) { reason += " · " + string.Format(Loc.Instance["MainWindow_Status_ReleaseRetry_Format"], RelayText.Describe(exception)); }
         _editingSource = false;
         _frame?.Hide();
         _lens?.SetSourceEditing(false);

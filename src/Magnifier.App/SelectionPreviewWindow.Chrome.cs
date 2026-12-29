@@ -142,9 +142,9 @@ public partial class SelectionPreviewWindow
         }
         catch (Exception exception)
         {
-            try { await StopAsync(string.Format(Loc.Instance["Lens_Reason_MoveFailed_Format"], exception.Message)); }
+            try { await StopAsync(string.Format(Loc.Instance["Lens_Reason_MoveFailed_Format"], RelayText.Describe(exception))); }
             catch { }
-            PublishInputStatus(string.Format(Loc.Instance["Lens_Status_MoveReleaseFailed_Format"], exception.Message));
+            PublishInputStatus(string.Format(Loc.Instance["Lens_Status_MoveReleaseFailed_Format"], RelayText.Describe(exception)));
         }
         finally { _finishingMove = false; }
     }

@@ -1,4 +1,5 @@
 using System.Windows;
+using Magnifier.App.Localization;
 using Magnifier.Core;
 
 namespace Magnifier.App;
@@ -25,12 +26,12 @@ public partial class MainWindow
         _captureVersion++;
         try
         {
-            await _lens.StopAsync("렌즈 숨김 · 실제 입력 해제");
+            await _lens.StopAsync(Loc.Instance["MainWindow_Reason_LensHide"]);
             if (_returning || _shuttingDown) return;
             RememberLayout();
             _preHideLensBounds = _windows.GetWindowBounds(_lens.WindowHandle);
             if (!_collapsedLens.ShowAt(anchor))
-                throw new InvalidOperationException(_collapsedLens.FailureReason ?? "렌즈 펼치기 아이콘을 표시하지 못했습니다.");
+                throw new InvalidOperationException(_collapsedLens.FailureReason ?? Loc.Instance["MainWindow_Error_CollapseIcon"]);
             _lens.Hide();
             _lensHidden = true;
         }
@@ -46,12 +47,12 @@ public partial class MainWindow
                     await CaptureOnceAsync();
                     await _lens.StartInputAsync();
                     _timer.Start();
-                    _lens.ShowInteractionNotice($"렌즈 숨김 실패 · 계속 표시합니다: {exception.Message}");
+                    _lens.ShowInteractionNotice(string.Format(Loc.Instance["MainWindow_Status_LensHideFailed_Format"], RelayText.Describe(exception)));
                 }
             }
             catch (Exception resumeException)
             {
-                _lens?.ShowInteractionNotice($"렌즈 숨김 실패 후 조작 재개 실패: {resumeException.Message}");
+                _lens?.ShowInteractionNotice(string.Format(Loc.Instance["MainWindow_Status_LensHideResumeFailed_Format"], RelayText.Describe(resumeException)));
             }
         }
     }
@@ -88,12 +89,12 @@ public partial class MainWindow
         {
             _timer.Stop();
             _captureVersion++;
-            try { await _lens.StopAsync("렌즈 펼치기 실패 · 실제 입력 해제"); }
+            try { await _lens.StopAsync(Loc.Instance["MainWindow_Reason_LensExpandFailed"]); }
             catch { }
             _lens.Hide();
             _lensHidden = true;
             _collapsedLens.Show();
-            _lens.ShowInteractionNotice($"렌즈 펼치기 실패: {exception.Message}");
+            _lens.ShowInteractionNotice(string.Format(Loc.Instance["MainWindow_Status_LensExpandFailed_Format"], RelayText.Describe(exception)));
         }
         finally { _openingLens = false; }
     }

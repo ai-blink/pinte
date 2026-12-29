@@ -20,13 +20,13 @@ public sealed partial class WindowsLivePointerRelay
 
     private bool RelayOwnsInput => _relaying || _intercepting || _draining || _state.IsPressed;
 
-    private bool TryInstallHooks(out string failure)
+    private bool TryInstallHooks(out string failure, out int error)
     {
         failure = string.Empty;
-        if (!InstallHook(out var mouseError))
-            failure = $"마우스 입력 훅 설치 실패 (Win32 {mouseError})";
-        else if (!InstallKeyboardHook(out var keyboardError))
-            failure = $"Esc 입력 훅 설치 실패 (Win32 {keyboardError})";
+        if (!InstallHook(out error))
+            failure = $"마우스 입력 훅 설치 실패 (Win32 {error})";
+        else if (!InstallKeyboardHook(out error))
+            failure = $"Esc 입력 훅 설치 실패 (Win32 {error})";
         if (failure.Length != 0)
         {
             RemoveHooks();
@@ -112,13 +112,13 @@ public sealed partial class WindowsLivePointerRelay
         switch (action)
         {
             case HookLossRecoveryState.Action.WaitForPhysicalRelease:
-                Publish("입력 훅 응답 없음 · 버튼 해제 대기");
+                Publish("입력 훅 응답 없음 · 버튼 해제 대기", RelayMessage.HookWaitingForRelease);
                 return;
             case HookLossRecoveryState.Action.StopAfterPhysicalRelease:
                 // The relayed press gets its one synthetic Up here. The request survives, so a
                 // working hook resumes it; a refused Up still cancels the request in Pause.
                 SynchronizeObservedButtons(buttons);
-                StopInternal("입력 훅 응답 없음 · 버튼 해제 후 다시 연결", resume: true, failed: true);
+                StopInternal("입력 훅 응답 없음 · 버튼 해제 후 다시 연결", RelayMessage.HookReconnecting, resume: true, failed: true);
                 break;
             case HookLossRecoveryState.Action.Reinstall:
                 break;
@@ -133,7 +133,7 @@ public sealed partial class WindowsLivePointerRelay
         {
             _hookRecoveryExhausted = true;
             RecordRecoveryExhausted(buttons);
-            StopInternal("입력 훅이 계속 끊겨 조작을 멈췄습니다 · 30초마다 다시 연결합니다", resume: true, failed: true);
+            StopInternal("입력 훅이 계속 끊겨 조작을 멈췄습니다 · 30초마다 다시 연결합니다", RelayMessage.HookRetrying, resume: true, failed: true);
             return;
         }
         // Windows binds a low-level hook to this message thread. The log showed a non-zero
@@ -148,8 +148,8 @@ public sealed partial class WindowsLivePointerRelay
         _hookRecovery.Reset();
         _hookLossRecovery.Reset();
         if (_hook != 0) return true;
-        if (TryInstallHooks(out var failure)) return true;
-        Publish($"{failure} · 조작 중지");
+        if (TryInstallHooks(out var failure, out var error)) return true;
+        Publish(new Notice($"{failure} · 조작 중지", RelayMessage.HookInstallFailed, ErrorCode: error));
         return false;
     }
 
@@ -165,7 +165,7 @@ public sealed partial class WindowsLivePointerRelay
             _threadId = 0;
         }
         RecordHookWorkerRestart("입력 훅 응답 없음 · 새 메시지 스레드 요청", strikes, buttons);
-        Publish("입력 훅 응답 없음 · 새 입력 스레드로 복구합니다");
+        Publish("입력 훅 응답 없음 · 새 입력 스레드로 복구합니다", RelayMessage.HookRecovering);
         PostQuitMessage(0);
         return _replacementReady.Task;
     }

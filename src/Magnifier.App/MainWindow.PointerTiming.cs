@@ -18,7 +18,7 @@ public partial class MainWindow
         try { await _relay.ApplyTimingAsync(_timingProfile.Applied, _timingProfile.Revision); }
         catch (Exception exception)
         {
-            _timingLoadError = string.Format(Loc.Instance["Timing_Error_LoadApplyFailed_Format"], exception.Message);
+            _timingLoadError = string.Format(Loc.Instance["Timing_Error_LoadApplyFailed_Format"], RelayText.Describe(exception));
             _timingProfile = PointerTimingProfile.Default;
         }
     }

@@ -50,7 +50,7 @@ public partial class SelectionPreviewWindow
             SetZoom(zoom);
             await ConfigureGeometryAsync();
         }
-        catch (Exception exception) { PublishInputStatus(string.Format(Loc.Instance["Lens_Status_ZoomChangeFailed_Format"], exception.Message)); }
+        catch (Exception exception) { PublishInputStatus(string.Format(Loc.Instance["Lens_Status_ZoomChangeFailed_Format"], RelayText.Describe(exception))); }
     }
 
     private void ResizeLens()
@@ -166,7 +166,7 @@ public partial class SelectionPreviewWindow
                 await ConfigureGeometryAsync();
                 PlacementChanged?.Invoke();
             }
-            catch (Exception exception) { PublishInputStatus(string.Format(Loc.Instance["Lens_Status_LayoutFailed_Format"], exception.Message)); }
+            catch (Exception exception) { PublishInputStatus(string.Format(Loc.Instance["Lens_Status_LayoutFailed_Format"], RelayText.Describe(exception))); }
         }, DispatcherPriority.Loaded);
     }
 
@@ -265,7 +265,7 @@ public partial class SelectionPreviewWindow
         {
             if (await ConfigureGeometryAsync()) PlacementChanged?.Invoke();
         }
-        catch (Exception exception) { PublishInputStatus(string.Format(Loc.Instance["Lens_Status_GeometryRetryFailed_Format"], exception.Message)); }
+        catch (Exception exception) { PublishInputStatus(string.Format(Loc.Instance["Lens_Status_GeometryRetryFailed_Format"], RelayText.Describe(exception))); }
     }
 
     private void StopGeometryRetry() => _geometryRetryTimer?.Stop();

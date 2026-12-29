@@ -95,7 +95,8 @@ public sealed class TimedPointerSequenceTests
         var h = new Harness();
         h.Begin(new(10, 20));
         h.Position = new(500, 600);
-        Assert.ThrowsException<InvalidOperationException>(() => h.At(100));
+        var failure = Assert.ThrowsException<InvalidOperationException>(() => h.At(100));
+        Assert.AreEqual(RelayMessage.FaultCursorMoved, RelayFault.Of(failure), "화면 문구는 이 식별자로 고른다.");
         h.Stop(); h.At(10000);
         CollectionAssert.AreEqual(new[] { "0:move:10,20" }, h.Calls);
         Assert.AreEqual(0, h.Restores);

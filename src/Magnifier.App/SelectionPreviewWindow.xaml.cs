@@ -91,7 +91,7 @@ public partial class SelectionPreviewWindow : Window
         }
         catch (Exception exception)
         {
-            PublishInputStatus(string.Format(Loc.Instance["Lens_CaptureExclusionFailed_Format"], exception.Message));
+            PublishInputStatus(string.Format(Loc.Instance["Lens_CaptureExclusionFailed_Format"], RelayText.Describe(exception)));
         }
     }
 
@@ -160,10 +160,10 @@ public partial class SelectionPreviewWindow : Window
         CancelStraightStroke();
         Exception? auxiliaryFailure = null;
         try { _inputSession.SetInputEnabled(false); }
-        catch (Exception exception) { auxiliaryFailure = exception; reason += string.Format(Loc.Instance["Lens_Reason_AuxiliaryReleaseFailed_Format"], exception.Message); }
+        catch (Exception exception) { auxiliaryFailure = exception; reason += string.Format(Loc.Instance["Lens_Reason_AuxiliaryReleaseFailed_Format"], RelayText.Describe(exception)); }
         SetPreviewInputToggle(false);
         try { await _relay.StopAsync(reason); }
-        catch (Exception exception) { PublishInputStatus(string.Format(Loc.Instance["Lens_Reason_StopFailed_Format"], exception.Message)); throw; }
+        catch (Exception exception) { PublishInputStatus(string.Format(Loc.Instance["Lens_Reason_StopFailed_Format"], RelayText.Describe(exception))); throw; }
         _handToolEnabled = false;
         EndPan();
         _isMoving = _moveReady = _isResizing = _resizeReady = false;
@@ -179,7 +179,7 @@ public partial class SelectionPreviewWindow : Window
     public async Task PauseAsync(string reason)
     {
         try { await _relay.PauseAsync(reason); }
-        catch (Exception exception) { PublishInputStatus(string.Format(Loc.Instance["Lens_Reason_PauseFailed_Format"], exception.Message)); throw; }
+        catch (Exception exception) { PublishInputStatus(string.Format(Loc.Instance["Lens_Reason_PauseFailed_Format"], RelayText.Describe(exception))); throw; }
     }
 
     public async Task SetInputSuspendedAsync(bool suspended, string reason)
@@ -267,7 +267,7 @@ public partial class SelectionPreviewWindow : Window
         try
         {
             _relayStatus = status;
-            PublishInputStatus(status.Message);
+            PublishInputStatus(RelayText.Format(status));
             // Post-release source dwell still routes movement through the logical lens cursor.
             VirtualCursor.Visibility = status.IsRelaying ? Visibility.Visible : Visibility.Collapsed;
             if (status.IsRelaying && CapturedImage.IsVisible)

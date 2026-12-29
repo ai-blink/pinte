@@ -6,10 +6,18 @@ namespace Magnifier.App.Localization;
 // SelectionOverlayWindow, PointerTimingWindow, LensCollapseOverlayWindow, SourceIndicatorWindow.
 // Remaining window: App.xaml.
 // zh-Hans/ja entries are a first machine-quality pass, not yet native-reviewed.
-internal static class Strings
+internal static partial class Strings
 {
     public static string Get(AppLanguage language, string key)
     {
+        if (Messages.TryGetValue(key, out var message))
+            return language switch
+            {
+                AppLanguage.En => message.En,
+                AppLanguage.ZhHans => message.ZhHans,
+                AppLanguage.Ja => message.Ja,
+                _ => message.Ko
+            };
         if (Table.TryGetValue(language, out var table) && table.TryGetValue(key, out var value)) return value;
         if (language != AppLanguage.En && Table[AppLanguage.En].TryGetValue(key, out var english)) return english;
         return Table[AppLanguage.Ko].TryGetValue(key, out var korean) ? korean : key;

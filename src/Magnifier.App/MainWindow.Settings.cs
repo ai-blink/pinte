@@ -12,7 +12,7 @@ public partial class MainWindow
         var lensVisible = _lens?.IsVisible == true;
         try
         {
-            await BeginModalAsync("크기·비율 설정 · 조작 일시 중지");
+            await BeginModalAsync(Loc.Instance["MainWindow_Reason_RegionSettingsOpen"]);
             if (version != _sessionVersion || _returning || _shuttingDown) return;
             var settings = new QuickRegionSettingsWindow(_capture, _windows.DesktopBounds, _frame.Region,
                 _frame.LockedAspectRatio, _settings.HideAppWindowsFromScreenCapture) { Owner = owner };
@@ -28,11 +28,11 @@ public partial class MainWindow
         }
         catch (Exception ex)
         {
-            await StopAfterEditingFailureAsync($"크기·비율 설정 실패: {ex.Message}");
+            await StopAfterEditingFailureAsync(string.Format(Loc.Instance["MainWindow_Reason_RegionSettingsFailed_Format"], RelayText.Describe(ex)));
         }
         finally
         {
-            await EndModalAsync(version, "크기·비율 설정 닫기 · 새 화면 확인 뒤 조작 자동 재개");
+            await EndModalAsync(version, Loc.Instance["MainWindow_Reason_RegionSettingsClose"]);
         }
     }
 
@@ -43,7 +43,7 @@ public partial class MainWindow
         var lensVisible = _lens?.IsVisible == true;
         try
         {
-            await BeginModalAsync("앱 설정 · 조작 일시 중지");
+            await BeginModalAsync(Loc.Instance["MainWindow_Reason_AppSettingsOpen"]);
             if (version != _sessionVersion || _returning || _shuttingDown) return;
             var settings = new SettingsWindow(_settings, _capture, lensVisible && !_editingSource, TimingSummary) { Owner = owner };
             settings.SettingsChanged += ApplySettings;
@@ -54,11 +54,11 @@ public partial class MainWindow
         }
         catch (Exception ex)
         {
-            await StopAfterEditingFailureAsync($"앱 설정 실패: {ex.Message}");
+            await StopAfterEditingFailureAsync(string.Format(Loc.Instance["MainWindow_Reason_AppSettingsFailed_Format"], RelayText.Describe(ex)));
         }
         finally
         {
-            await EndModalAsync(version, "앱 설정 닫기 · 새 화면 확인 뒤 조작 자동 재개");
+            await EndModalAsync(version, Loc.Instance["MainWindow_Reason_AppSettingsClose"]);
         }
     }
 
@@ -77,7 +77,7 @@ public partial class MainWindow
         _lens?.SetDisplayMode(settings.LensDisplayMode);
         if (captureExclusionChanged) ApplyCaptureExclusion(settings.HideAppWindowsFromScreenCapture);
         if (!MagnifierSettingsStore.Save(settings))
-            SelectionStatusText.Text = "설정 저장에 실패해 이번 실행에만 적용합니다.";
+            SelectionStatusText.Text = Loc.Instance["MainWindow_Status_SettingsSessionOnly"];
     }
 
     private void ApplyCaptureExclusion(bool excludeFromCapture)
@@ -91,7 +91,7 @@ public partial class MainWindow
         }
         catch (Exception exception)
         {
-            SelectionStatusText.Text = $"화면 캡처 숨김 설정 적용 실패: {exception.Message}";
+            SelectionStatusText.Text = string.Format(Loc.Instance["MainWindow_Status_CaptureExclusionFailed_Format"], exception.Message);
         }
     }
 
@@ -131,13 +131,13 @@ public partial class MainWindow
         }
         catch (Exception exception)
         {
-            try { await _lens.StopAsync("설정 종료 뒤 조작 재개 실패 · 입력 해제"); }
+            try { await _lens.StopAsync(Loc.Instance["MainWindow_Reason_ModalResumeFailed"]); }
             catch (Exception releaseException)
             {
-                SelectionStatusText.Text = $"입력 해제 재시도 필요: {releaseException.Message}";
+                SelectionStatusText.Text = string.Format(Loc.Instance["MainWindow_Status_ReleaseRetry_Format"], RelayText.Describe(releaseException));
                 return;
             }
-            SelectionStatusText.Text = $"조작 재개 준비 실패 · 입력을 껐습니다: {exception.Message}";
+            SelectionStatusText.Text = string.Format(Loc.Instance["MainWindow_Status_ResumeFailed_Format"], RelayText.Describe(exception));
         }
     }
 

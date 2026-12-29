@@ -29,12 +29,14 @@ public sealed class PointerTimingStoreTests
     [DataRow("""{"SchemaVersion":2,"Revision":1}""", "버전")]
     [DataRow("""{"SchemaVersion":1,"Revision":1,"Applied":{"ArrivalMs":999,"MinimumHoldMs":0,"PostReleaseMs":0,"BetweenGesturesMs":0}}""", "범위")]
     [DataRow("""{"SchemaVersion":1,"Revision":-1}""", "범위")]
-    public void InvalidProfile_FallsBackToBaselineAndReportsWhy(string json, string expected)
+    public Task InvalidProfile_FallsBackToBaselineAndReportsWhy(string json, string expected) => StaTest.Run(() =>
     {
+        Localization.Loc.Instance.SetLanguage(Localization.AppLanguage.Ko);
         var (loaded, error) = PointerTimingStore.ReadJson(json);
         Assert.AreEqual(PointerTimingProfile.Default, loaded);
         StringAssert.Contains(error, expected);
-    }
+        return Task.CompletedTask;
+    });
 
     [TestMethod]
     public void Save_WritesAtomicallyAndRefusesInvalidProfileWithoutTouchingFile()

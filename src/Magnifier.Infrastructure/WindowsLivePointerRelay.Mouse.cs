@@ -97,7 +97,7 @@ public sealed partial class WindowsLivePointerRelay
             if (_draining)
             {
                 // The held button belongs to the old drag, never to a return button.
-                if (!_leftHeld && !OtherHeld) { _draining = false; Publish("버튼 해제됨 · 조작 자동 재개 대기"); }
+                if (!_leftHeld && !OtherHeld) { _draining = false; Publish("버튼 해제됨 · 조작 자동 재개 대기", RelayMessage.ButtonReleased); }
                 if (relayAttempt != 0) RecordRelayPath("command-rejected", "이전 입력 버튼 해제 대기", relayAttempt);
                 return;
             }
@@ -106,7 +106,7 @@ public sealed partial class WindowsLivePointerRelay
                 if (relayAttempt != 0) RecordRelayPath("command-rejected", "입력 세션 또는 렌즈 영역이 준비되지 않음", relayAttempt);
                 return;
             }
-            if (!FrameIsFresh()) { StopInternal("화면 갱신 대기 · 조작 자동 재개 대기", resume: true); return; }
+            if (!FrameIsFresh()) { StopInternal("화면 갱신 대기 · 조작 자동 재개 대기", RelayMessage.FrameWaiting, resume: true); return; }
             if (!_relaying)
             {
                 // Hover belongs to the actual cursor. Only a new press starts source routing.
@@ -126,7 +126,7 @@ public sealed partial class WindowsLivePointerRelay
                     _logical = new(mouse.Point.X, mouse.Point.Y); // Absolute assistive pointer updates.
                 else
                 {
-                    if (!hasPrevious) throw new InvalidOperationException("포인터 위치 읽기 실패");
+                    if (!hasPrevious) throw new InvalidOperationException("포인터 위치 읽기 실패").Tagged(RelayMessage.FaultPointerUnreadable);
                     _logical = new(_logical.X + mouse.Point.X - previous.X, _logical.Y + mouse.Point.Y - previous.Y);
                 }
             }
@@ -135,7 +135,7 @@ public sealed partial class WindowsLivePointerRelay
             {
                 // A click whose Up already arrived is finished; a held drag is released right here.
                 if (_sequence.KeepReleasedGesturesOnly()) { _leavingLens = true; AdvancePointerSequence(); return; }
-                StopInternal("경계에서 버튼 해제 · 조작 자동 재개 대기", resume: true);
+                StopInternal("경계에서 버튼 해제 · 조작 자동 재개 대기", RelayMessage.EdgeReleased, resume: true);
                 return;
             }
             var target = view.MapToSource(_logical);
@@ -156,14 +156,14 @@ public sealed partial class WindowsLivePointerRelay
                     _sequence.End(target);
                     break;
                 default:
-                    StopInternal("이 조작은 아직 직접 전달하지 않습니다 · 버튼 해제 후 자동 재개", resume: true);
+                    StopInternal("이 조작은 아직 직접 전달하지 않습니다 · 버튼 해제 후 자동 재개", RelayMessage.UnsupportedButton, resume: true);
                     return;
             }
             AdvancePointerSequence();
         }
         catch (Exception ex)
         {
-            try { StopInternal($"입력 실패: {ex.Message}", failed: true); } catch { }
+            try { StopInternal(Failure("입력 실패", RelayMessage.InputFailed, ex), failed: true); } catch { }
         }
     }
 

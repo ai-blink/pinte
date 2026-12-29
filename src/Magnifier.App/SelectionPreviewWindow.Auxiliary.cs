@@ -41,7 +41,7 @@ public partial class SelectionPreviewWindow
         if (resume)
         {
             try { await StartInputAsync(); }
-            catch (Exception exception) { PublishInputStatus(string.Format(Loc.Instance["Lens_Status_ResumeFailed_Format"], exception.Message)); }
+            catch (Exception exception) { PublishInputStatus(string.Format(Loc.Instance["Lens_Status_ResumeFailed_Format"], RelayText.Describe(exception))); }
         }
     }
 
@@ -59,7 +59,7 @@ public partial class SelectionPreviewWindow
         catch (Exception exception)
         {
             SetPreviewInputToggle(false);
-            PublishInputStatus(string.Format(Loc.Instance["Lens_Status_AuxInputChangeFailed_Format"], exception.Message));
+            PublishInputStatus(string.Format(Loc.Instance["Lens_Status_AuxInputChangeFailed_Format"], RelayText.Describe(exception)));
         }
         UpdateStrokeControls();
     }
@@ -134,11 +134,11 @@ public partial class SelectionPreviewWindow
         catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
         { PublishInputStatus(Loc.Instance["Lens_Status_StrokeCancelled"]); }
         catch (Exception exception)
-        { PublishInputStatus(string.Format(Loc.Instance["Lens_Status_StrokeFailed_Format"], exception.Message)); }
+        { PublishInputStatus(string.Format(Loc.Instance["Lens_Status_StrokeFailed_Format"], RelayText.Describe(exception))); }
         finally
         {
             try { _inputSession.SetInputEnabled(false); }
-            catch (Exception exception) { PublishInputStatus(string.Format(Loc.Instance["Lens_Status_AuxReleaseRetry_Format"], exception.Message)); }
+            catch (Exception exception) { PublishInputStatus(string.Format(Loc.Instance["Lens_Status_AuxReleaseRetry_Format"], RelayText.Describe(exception))); }
             SetPreviewInputToggle(false);
             if (ReferenceEquals(_straightStrokeCancellation, cancellation)) _straightStrokeCancellation = null;
             cancellation.Dispose();

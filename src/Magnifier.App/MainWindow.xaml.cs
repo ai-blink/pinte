@@ -141,7 +141,7 @@ public partial class MainWindow : Window
         {
             if (version != _sessionVersion) return;
             await ReturnToScreenAsync();
-            SelectionStatusText.Text = string.Format(Loc.Instance["MainWindow_Status_ZoomFailed_Format"], ex.Message);
+            SelectionStatusText.Text = string.Format(Loc.Instance["MainWindow_Status_ZoomFailed_Format"], RelayText.Describe(ex));
         }
         finally
         {
@@ -179,7 +179,7 @@ public partial class MainWindow : Window
         {
             if (_selecting || _returning || _shuttingDown) return;
             try { await _lens.PauseAsync(Loc.Instance["MainWindow_Reason_AdjustSource"]); }
-            catch (Exception ex) { SelectionStatusText.Text = ex.Message; }
+            catch (Exception ex) { SelectionStatusText.Text = RelayText.Describe(ex); }
         };
         _frame.RegionConfirmed += async () =>
         {
@@ -276,7 +276,7 @@ public partial class MainWindow : Window
                 SelectionStatusText.Text += Loc.Instance["MainWindow_Status_LayoutSessionOnlySuffix"];
             return true;
         }
-        catch (Exception ex) { Show(); SelectionStatusText.Text = string.Format(Loc.Instance["MainWindow_Status_ReturnFailed_Format"], ex.Message); return false; }
+        catch (Exception ex) { Show(); SelectionStatusText.Text = string.Format(Loc.Instance["MainWindow_Status_ReturnFailed_Format"], RelayText.Describe(ex)); return false; }
         finally { _returning = false; }
     }
 
@@ -324,7 +324,7 @@ public partial class MainWindow : Window
         {
             _shuttingDown = false;
             Show();
-            SelectionStatusText.Text = string.Format(Loc.Instance["MainWindow_Status_CloseNeedsRelease_Format"], ex.Message);
+            SelectionStatusText.Text = string.Format(Loc.Instance["MainWindow_Status_CloseNeedsRelease_Format"], RelayText.Describe(ex));
         }
     }
 }

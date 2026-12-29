@@ -54,17 +54,17 @@ public sealed partial class WindowsLivePointerRelay
             if (!CursorIsAt(new((int)Math.Round(_logical.X), (int)Math.Round(_logical.Y))))
                 RestoreLogicalCursor();
             _relaying = false;
-            StopInternal("입력 순서 완료 · 조작 자동 재개", resume: true);
+            StopInternal("입력 순서 완료 · 조작 자동 재개", RelayMessage.SequenceCompleted, resume: true);
             TryResumeInput();
             return;
         }
         if (_relaying) Publish(_sequence.Phase switch
         {
-            TimedPointerSequence.Stage.Arriving => "원본 도착 · 누르기 전 대기",
-            TimedPointerSequence.Stage.Pressed => "입력 중 · 가장자리로 이동하면 중지",
-            TimedPointerSequence.Stage.Recovering => "버튼 해제됨 · 원본 위치 유지",
-            TimedPointerSequence.Stage.BetweenGestures => "커서 복귀 · 다음 입력 대기",
-            _ => "입력 대기"
+            TimedPointerSequence.Stage.Arriving => new Notice("원본 도착 · 누르기 전 대기", RelayMessage.Arriving),
+            TimedPointerSequence.Stage.Pressed => new Notice("입력 중 · 가장자리로 이동하면 중지", RelayMessage.Pressing),
+            TimedPointerSequence.Stage.Recovering => new Notice("버튼 해제됨 · 원본 위치 유지", RelayMessage.Recovering),
+            TimedPointerSequence.Stage.BetweenGestures => new Notice("커서 복귀 · 다음 입력 대기", RelayMessage.BetweenGestures),
+            _ => new Notice("입력 대기", RelayMessage.InputWaiting)
         });
         ScheduleSequenceWake();
     }
