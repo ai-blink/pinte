@@ -126,9 +126,11 @@ public sealed partial class WindowsLivePointerRelay
         return _replacementReady.Task;
     }
 
+    // Call only where hook events may have been missed; see InputDesktopTracker.KeepsDraining.
     private void SynchronizeObservedButtons(int buttons)
     {
         _hookButtons = buttons;
+        _draining = InputDesktopTracker.KeepsDraining(_draining, buttons);
         _leftHeld = (buttons & 1) != 0;
         _otherButtonsHeld = buttons >> 1;
         _state.ObservePhysicalButton(_leftHeld || OtherHeld);

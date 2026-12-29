@@ -31,6 +31,7 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
     private readonly HookRecoveryLimiter _hookRecovery = new();
     private readonly HookLossRecoveryState _hookLossRecovery = new();
     private readonly HookWorkerLifecycle _workerLifecycle = new();
+    private readonly InputDesktopTracker _desktop = new();
     private nint _hook, _keyboardHook;
     private bool _physicalEscapeRequested;
     private bool _hookRecoveryExhausted;
@@ -288,7 +289,9 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
             // Up is sent before this move, preventing a long stroke towards the toolbar.
             if (restore && !_state.IsPressed)
             {
-                _output.MoveTo(new ScreenPoint((int)Math.Round(_logical.X), (int)Math.Round(_logical.Y)));
+                // Windows refuses this move while a secure desktop is up; that must not cancel the request.
+                try { _output.MoveTo(new ScreenPoint((int)Math.Round(_logical.X), (int)Math.Round(_logical.Y))); }
+                catch (Exception) when (_desktop.IsLost) { }
                 RecordRelayPath("cursor-restored", reason, _activeRelayAttempt);
             }
             _activeRelayAttempt = 0;
@@ -319,10 +322,7 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
                 if (wasRequested) RecordStop("입력 상태 불일치 · 조작 중지", wasPressed: true);
                 Publish(_message);
             }
-            if (!_state.IsRequested || _suspended) return;
-            var desktop = OpenInputDesktop(0, false, 1);
-            if (desktop == 0) { StopInternal("입력 화면 변경 · 조작 중지"); return; }
-            CloseDesktop(desktop);
+            if (!InputDesktopIsReady() || !_state.IsRequested || _suspended) return;
             if (!_state.IsEnabled) { TryResumeInput(); return; }
             if (!FrameIsFresh()) { StopInternal("화면 갱신 대기 · 조작 자동 재개 대기", resume: true); return; }
             AdvancePointerSequence();
@@ -331,6 +331,26 @@ public sealed partial class WindowsLivePointerRelay : ILivePointerRelay
                 StopInternal("원본 대상 capture 손실 또는 조회 실패 · 조작 중지");
         }
         catch (Exception ex) { try { StopInternal($"입력 상태 확인 실패: {ex.Message}", failed: true); } catch { } }
+    }
+
+    // Runs even when nothing is requested, as long as an earlier press may still be swallowed.
+    private bool InputDesktopIsReady()
+    {
+        if (!_state.IsRequested && !_draining && !_desktop.IsLost
+            && _hookButtons == 0 && !_leftHeld && !OtherHeld) return true;
+        var desktop = OpenInputDesktop(0, false, 1);
+        if (desktop != 0) CloseDesktop(desktop);
+        switch (_desktop.Observe(desktop != 0))
+        {
+            case InputDesktopTracker.Change.Lost when _state.IsRequested:
+                StopInternal("입력 화면 변경 · 화면이 돌아오면 자동 재개", resume: true);
+                break;
+            case InputDesktopTracker.Change.Returned:
+                SynchronizeObservedButtons(ReadAllButtons());
+                _frames.RequireNextFrame();
+                break;
+        }
+        return !_desktop.IsLost;
     }
 
     private void BeginCaptureMonitoring(ScreenPoint point)
