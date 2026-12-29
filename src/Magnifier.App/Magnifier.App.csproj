@@ -31,4 +31,24 @@
     <ProjectReference Include="..\Magnifier.Infrastructure\Magnifier.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="..\..\LICENSE" Link="LICENSE.txt" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+
+  <!-- A self-contained publish redistributes the .NET runtime packs. Ship the license files of
+       exactly the pack versions used, unchanged, beside the executable. -->
+  <Target Name="AddRuntimeLicensesToPublish" BeforeTargets="ComputeResolvedFilesToPublishList"
+          DependsOnTargets="ResolveFrameworkReferences" Condition="'$(SelfContained)' == 'true'">
+    <ItemGroup>
+      <_RuntimeLicense Include="%(ResolvedRuntimePack.PackageDirectory)\LICENSE.TXT" RelativePath="licenses\Microsoft.NETCore.App.LICENSE.txt"
+                       Condition="'%(ResolvedRuntimePack.FrameworkName)' == 'Microsoft.NETCore.App'" />
+      <_RuntimeLicense Include="%(ResolvedRuntimePack.PackageDirectory)\THIRD-PARTY-NOTICES.TXT" RelativePath="licenses\Microsoft.NETCore.App.THIRD-PARTY-NOTICES.txt"
+                       Condition="'%(ResolvedRuntimePack.FrameworkName)' == 'Microsoft.NETCore.App'" />
+      <_RuntimeLicense Include="%(ResolvedRuntimePack.PackageDirectory)\LICENSE" RelativePath="licenses\Microsoft.WindowsDesktop.App.LICENSE.txt"
+                       Condition="'%(ResolvedRuntimePack.FrameworkName)' == 'Microsoft.WindowsDesktop.App'" />
+      <ResolvedFileToPublish Include="@(_RuntimeLicense)" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    </ItemGroup>
+    <Error Condition="'@(_RuntimeLicense->Count())' != '3'" Text="Expected 3 .NET runtime license files, found: @(_RuntimeLicense)" />
+  </Target>
+
 </Project>
