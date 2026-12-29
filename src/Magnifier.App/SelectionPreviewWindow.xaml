@@ -172,6 +172,12 @@
                                        RenderOptions.BitmapScalingMode="NearestNeighbor"
                                        MouseLeftButtonDown="CapturedImage_OnMouseLeftButtonDown"
                                        SizeChanged="CapturedImage_OnSizeChanged" />
+                                <Border x:Name="SelfCover" HorizontalAlignment="Left" VerticalAlignment="Top" Visibility="Collapsed"
+                                        Background="{DynamicResource AppCanvasBrush}" BorderBrush="{DynamicResource AppAccentBrush}" BorderThickness="1"
+                                        ClipToBounds="True" IsHitTestVisible="False">
+                                    <TextBlock Margin="8" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
+                                               FontSize="13" Foreground="{DynamicResource AppTextBrush}" Text="{loc:Tr Lens_SelfCover}" />
+                                </Border>
                                 <TextBlock x:Name="ImageDescription" Margin="14" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="10" FontWeight="SemiBold"
                                            Foreground="{DynamicResource AppMutedTextBrush}" IsHitTestVisible="False" Text="{loc:Tr Lens_ImageDescription}" />
                                 <Canvas x:Name="PointMarkerLayer" IsHitTestVisible="False" ClipToBounds="True">

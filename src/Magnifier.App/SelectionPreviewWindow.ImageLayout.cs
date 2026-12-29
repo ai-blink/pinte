@@ -70,6 +70,7 @@ public partial class SelectionPreviewWindow
             ZoomText.ToolTip = Loc.Instance["Lens_ZoomText_FullTooltip"];
             SynchronizeFineZoomControls();
             UpdatePanSurface(CapturedImage.Width, CapturedImage.Height);
+            PlaceSelfCover();
             UpdatePointMarkers();
         }
         finally { _sizing = false; }

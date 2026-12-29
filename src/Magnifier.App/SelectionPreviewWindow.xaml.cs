@@ -110,6 +110,7 @@ public partial class SelectionPreviewWindow : Window
         ClearPoints();
         _bitmap = null;
         CapturedImage.Source = null;
+        ClearSelfCover();
         EmptyImageText.Visibility = Visibility.Visible;
         EmptyImageText.Text = Loc.Instance["Lens_WaitingForSource"];
         UpdateBoundsText(source);
@@ -148,6 +149,7 @@ public partial class SelectionPreviewWindow : Window
             ? buffer : new ArraySegment<byte>(frame.Bgra32Pixels.ToArray());
         _bitmap.WritePixels(new Int32Rect(0, 0, frame.Region.Width, frame.Region.Height),
             pixels.Array!, frame.Stride, pixels.Offset);
+        UpdateSelfCover(frame.Region);
         EmptyImageText.Visibility = Visibility.Collapsed;
         if (!_geometryPending) _relay.RefreshFrame();
         CaptureStatusText.Text = isLivePreview
@@ -224,6 +226,7 @@ public partial class SelectionPreviewWindow : Window
         _currentRegion = null;
         _bitmap = null;
         CapturedImage.Source = null;
+        ClearSelfCover();
         ClearPoints();
         EmptyImageText.Text = string.Format(Loc.Instance["Lens_CaptureFailed_Format"], reason);
         EmptyImageText.Visibility = Visibility.Visible;

@@ -16,6 +16,12 @@ internal static partial class Strings
         ["Lens_InputHalted_Resume"] = ("조작 다시 켜기", "Turn input back on", "重新开启操作", "操作を再開"),
         ["Lens_InputHalted_Resume_Tooltip"] = ("이 렌즈에서 클릭과 드래그를 다시 전달합니다", "Send clicks and drags from this lens again", "重新传递此镜头中的点击和拖动", "このレンズのクリックとドラッグを再び送ります"),
 
+        // Quotes the settings checkbox (Capture_CheckboxLabel); a test keeps the two in step.
+        ["Lens_SelfCover"] = ("렌즈에 가려진 부분입니다. 렌즈를 옮기면 보입니다. 설정에서 ‘앱 창을 화면 캡처에서 숨기기’를 켜면 겹쳐도 보이지만, 화면 녹화와 공유에는 렌즈가 나오지 않습니다.",
+            "The lens is covering this part. Move the lens to see it. Turning on ‘Hide app windows from screen capture’ in Settings also shows it, but the lens will no longer appear in screen recordings or sharing.",
+            "此部分被镜头遮住。移动镜头即可看到。在设置中开启“屏幕捕获时隐藏应用窗口”后，重叠时也能看到，但镜头不会出现在屏幕录制和共享中。",
+            "この部分はレンズに隠れています。レンズを動かすと見えます。設定で「アプリのウィンドウを画面キャプチャで非表示にする」をオンにすると重なっていても見えますが、画面の録画や共有にレンズは映りません。"),
+
         ["Relay_ViewOnly"] = ("보기 · 실제 입력 꺼짐", "View only · real input off", "仅查看 · 实际输入已关闭", "表示のみ · 実際の入力はオフ"),
         ["Relay_LayoutChanging"] = ("배치 변경 · 조작 자동 재개 대기", "Layout changed · input resumes automatically", "布局已更改 · 操作将自动恢复", "配置を変更 · 操作は自動で再開します"),
         ["Relay_HookThreadPreparing"] = ("입력 연결을 새로 준비합니다 · 끝나면 자동으로 켜집니다", "Preparing a new input connection · input turns on when ready", "正在准备新的输入连接 · 完成后自动开启", "入力接続を準備中 · 完了後に自動でオンになります"),
