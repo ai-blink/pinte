@@ -176,7 +176,7 @@
                                 <Border Width="48" Height="48" CornerRadius="14" Background="{DynamicResource AppAccentSoftBrush}" HorizontalAlignment="Left">
                                     <TextBlock Text="⌕" Foreground="{DynamicResource AppAccentBrush}" FontSize="31" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
-                                <TextBlock Margin="0,16,0,0" FontSize="24" FontWeight="SemiBold" Text="Magnifier" />
+                                <TextBlock Margin="0,16,0,0" FontSize="24" FontWeight="SemiBold" Text="Pinte" />
                                 <TextBlock Margin="0,7,0,22" Foreground="{DynamicResource AppMutedTextBrush}"
                                            Text="{loc:Tr About_Subtitle}" />
                                 <TextBlock FontWeight="SemiBold" Text="{loc:Tr About_HowToLabel}" />

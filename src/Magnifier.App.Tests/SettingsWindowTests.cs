@@ -122,6 +122,9 @@ public sealed class SettingsWindowTests
         try
         {
             Assert.AreEqual($"버전 {released}", Control<TextBlock>(window, "VersionText").Text);
+            var texts = Control<StackPanel>(window, "AboutPanel").Children.OfType<TextBlock>().Select(block => block.Text).ToArray();
+            CollectionAssert.Contains(texts, "Pinte");
+            CollectionAssert.DoesNotContain(texts, "Magnifier");
         }
         finally { window.Close(); }
         return Task.CompletedTask;
