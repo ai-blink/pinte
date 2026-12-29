@@ -97,7 +97,13 @@ public sealed partial class WindowsLivePointerRelay
             if (_draining)
             {
                 // The held button belongs to the old drag, never to a return button.
-                if (!_leftHeld && !OtherHeld) { _draining = false; Publish("버튼 해제됨 · 조작 자동 재개 대기", RelayMessage.ButtonReleased); }
+                if (!_leftHeld && !OtherHeld)
+                {
+                    _draining = false;
+                    // After a real stop nothing resumes, so keep showing why it stopped.
+                    if (_state.IsRequested) Publish("버튼 해제됨 · 조작 자동 재개 대기", RelayMessage.ButtonReleased);
+                    else Publish(_notice);
+                }
                 if (relayAttempt != 0) RecordRelayPath("command-rejected", "이전 입력 버튼 해제 대기", relayAttempt);
                 return;
             }

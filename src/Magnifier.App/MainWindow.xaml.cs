@@ -258,7 +258,7 @@ public partial class MainWindow : Window
         try
         {
             // Release -> disable -> hide both -> restore entry. A new open requests input anew.
-            if (_lens is not null) await _lens.StopAsync(Loc.Instance["MainWindow_Status_Idle"]);
+            if (_lens is not null) await _lens.StopAsync(Loc.Instance["MainWindow_Status_Idle"], closing: true);
             else await _relay.StopAsync(Loc.Instance["MainWindow_Status_Idle"]);
             RememberLayout();
             _selecting = false;

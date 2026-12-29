@@ -49,6 +49,8 @@ public partial class SelectionPreviewWindow : Window
         Loaded += (_, _) => QueueGeometryUpdate();
         LocationChanged += (_, _) => { if (IsLoaded && !_sizing) QueueGeometryUpdate(); };
         SizeChanged += (_, _) => QueueGeometryUpdate();
+        // A hidden lens ends its session, so reopening it does not flash the previous halt notice.
+        IsVisibleChanged += (_, _) => { if (!IsVisible) _inputSessionStarted = false; };
         InitializeResizeControls();
         UpdateControls();
         CountdownText.Text = string.Format(Loc.Instance["Lens_Countdown_Format"], _countdownSeconds);
@@ -63,6 +65,7 @@ public partial class SelectionPreviewWindow : Window
         SetNormalToolbarNarrow(_normalToolbarNarrow, force: true);
         ApplyResizeModeUi();
         UpdateResizeThumbLocalization();
+        UpdateInputHaltText();
     }
 
     public event Action? ReturnRequested;
@@ -151,11 +154,16 @@ public partial class SelectionPreviewWindow : Window
             ? Loc.Instance["Lens_CaptureStatus_Live"]
             : Loc.Instance["Lens_CaptureStatus_Passive"];
         UpdateControls();
+        if (_pendingStart.TakeOnFrame()) _ = StartPendingInputAsync();
     }
 
-    public async Task StopAsync(string reason)
+    /// <param name="closing">The lens is about to hide: do not flash the halt notice on the way out.</param>
+    public async Task StopAsync(string reason, bool closing = false)
     {
+        var sessionStarted = _inputSessionStarted;
+        if (closing) _inputSessionStarted = false;
         _inputRequestRevision++;
+        _pendingStart.Cancel();
         _resumeAfterAuxiliary = false;
         CancelStraightStroke();
         Exception? auxiliaryFailure = null;
@@ -163,7 +171,12 @@ public partial class SelectionPreviewWindow : Window
         catch (Exception exception) { auxiliaryFailure = exception; reason += string.Format(Loc.Instance["Lens_Reason_AuxiliaryReleaseFailed_Format"], RelayText.Describe(exception)); }
         SetPreviewInputToggle(false);
         try { await _relay.StopAsync(reason); }
-        catch (Exception exception) { PublishInputStatus(string.Format(Loc.Instance["Lens_Reason_StopFailed_Format"], RelayText.Describe(exception))); throw; }
+        catch (Exception exception)
+        {
+            _inputSessionStarted = sessionStarted;
+            PublishInputStatus(string.Format(Loc.Instance["Lens_Reason_StopFailed_Format"], RelayText.Describe(exception)));
+            throw;
+        }
         _handToolEnabled = false;
         EndPan();
         _isMoving = _moveReady = _isResizing = _resizeReady = false;
@@ -204,17 +217,6 @@ public partial class SelectionPreviewWindow : Window
         QueueGeometryUpdate();
     }
 
-    public async Task StartInputAsync()
-    {
-        if (_closed || !IsVisible || AuxiliaryTools.IsExpanded || _handToolEnabled ||
-            _sourceEditing || _isResizing || _currentRegion is null || _captureFailureReason is not null) return;
-        var revision = ++_inputRequestRevision;
-        await ConfigureGeometryAsync();
-        if (revision != _inputRequestRevision || _closed || !IsVisible || AuxiliaryTools.IsExpanded ||
-            _sourceEditing || _handToolEnabled || _isResizing || _currentRegion is null || _captureFailureReason is not null) return;
-        await _relay.StartAsync();
-    }
-
     public async Task ShowCaptureFailureAsync(ScreenRegion region, string reason)
     {
         if (_currentRegion is null && _captureFailureReason == reason) return;
@@ -249,7 +251,7 @@ public partial class SelectionPreviewWindow : Window
     {
         try
         {
-            await StopAsync(Loc.Instance["Lens_Reason_ReturnRelease"]);
+            await StopAsync(Loc.Instance["Lens_Reason_ReturnRelease"], closing: true);
             ReturnRequested?.Invoke();
         }
         catch { }
@@ -314,6 +316,7 @@ public partial class SelectionPreviewWindow : Window
         }
         UpdateResizeControlState();
         UpdateStrokeControls();
+        UpdateInputHaltNotice();
     }
 
     private void PublishInputStatus(string status)

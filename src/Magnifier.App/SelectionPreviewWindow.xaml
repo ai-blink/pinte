@@ -49,6 +49,7 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition x:Name="BottomToolbarRow" Height="0" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
             <Grid x:Name="TitleBar">
@@ -234,6 +235,21 @@
                     <TextBlock x:Name="PointStatusText" Margin="4" FontSize="12" Foreground="{DynamicResource AppMutedTextBrush}" Text="{loc:Tr Lens_PointStatus_InitialPrompt}" />
                 </StackPanel>
             </Expander>
+
+            <!-- 조작이 완전히 꺼졌을 때만 나타난다. 평소에는 자리를 차지하지 않는다. -->
+            <Border x:Name="InputHaltPanel" Grid.Row="6" Visibility="Collapsed" Margin="8,4,8,8" Padding="12,6,6,6"
+                    Background="{DynamicResource AppAccentSoftBrush}" BorderBrush="{DynamicResource AppAccentBrush}" BorderThickness="1" CornerRadius="10">
+                <DockPanel>
+                    <Button x:Name="ResumeInputButton" DockPanel.Dock="Right" Style="{StaticResource LensAccentButtonStyle}" MinHeight="48" MinWidth="120" Margin="10,0,0,0"
+                            Content="{loc:Tr Lens_InputHalted_Resume}" Click="ResumeInput_OnClick"
+                            ToolTip="{loc:Tr Lens_InputHalted_Resume_Tooltip}" AutomationProperties.Name="{loc:Tr Lens_InputHalted_Resume}" />
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="InputHaltTitle" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource AppTextBrush}" AutomationProperties.LiveSetting="Polite" />
+                        <TextBlock x:Name="InputHaltReason" Margin="0,2,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource AppTextBrush}" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
         </Grid>
     </Border>
         <Grid x:Name="ResizeLayer" />

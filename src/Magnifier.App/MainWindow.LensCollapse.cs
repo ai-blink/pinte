@@ -26,7 +26,7 @@ public partial class MainWindow
         _captureVersion++;
         try
         {
-            await _lens.StopAsync(Loc.Instance["MainWindow_Reason_LensHide"]);
+            await _lens.StopAsync(Loc.Instance["MainWindow_Reason_LensHide"], closing: true);
             if (_returning || _shuttingDown) return;
             RememberLayout();
             _preHideLensBounds = _windows.GetWindowBounds(_lens.WindowHandle);

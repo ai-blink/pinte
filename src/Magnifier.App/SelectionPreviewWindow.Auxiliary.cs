@@ -18,7 +18,7 @@ public partial class SelectionPreviewWindow
     {
         if (!IsInitialized) return;
         if (_handToolEnabled) await SetPanModeAsync(false);
-        var resume = _relayStatus is { InputRequested: true };
+        var resume = _relayStatus is { InputRequested: true } || _pendingStart.IsWaiting;
         try { await StopAsync(Loc.Instance["Lens_Reason_AuxiliaryOpen"]); _resumeAfterAuxiliary = resume; }
         catch { }
         ResizeLens();
